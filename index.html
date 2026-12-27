@@ -1,337 +1,149 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#09090b"><link rel="icon" href="icon.png"><title>RTC Marketing Dashboard</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#09090b"><link rel="icon" href="icon.png"><title>RTC HQ</title>
 <style>
-:root{--bg:#09090b;--c:#15161a;--c2:#1b1d22;--l:#272a31;--t:#f3f4f6;--m:#9aa1ab;--o:#F78C26;--g:#34C759;--r:#FF5A5F;--b:#4F9DFF;--p:#B06BFF;--y:#FFD60A;--pk:#FF4F9A;--cy:#34C759}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 400px at 85% -10%,rgba(247,140,38,.14),transparent),radial-gradient(700px 400px at -10% 0%,rgba(79,157,255,.10),transparent),var(--bg);color:var(--t);font:15px/1.4 Inter,"Segoe UI",system-ui,sans-serif;padding:20px}
-.w{max-width:1180px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-h1{font-size:28px;margin:0;font-weight:900;letter-spacing:-.02em}h1 span{background:linear-gradient(90deg,var(--o),var(--pk));-webkit-background-clip:text;color:transparent}
-.up{color:var(--m);font-size:12px;margin-top:4px}
-.hero{background:linear-gradient(135deg,#1d1f26,#15161a);border:1px solid var(--l);border-radius:18px;padding:12px 18px;text-align:right;min-width:230px}
-.hero small{display:block;color:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.hero b{font-size:40px;font-weight:900;line-height:1.1}
-.tr{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;font-weight:800;font-size:13px;vertical-align:middle}.tr.up2{background:rgba(52,199,89,.16);color:var(--g)}.tr.dn{background:rgba(255,90,95,.16);color:var(--r)}.tr.fl{background:#2a2d34;color:var(--m)}
-.f{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}.f button{border:1px solid var(--l);background:var(--c);color:var(--t);padding:9px 15px;border-radius:999px;font-weight:700;cursor:pointer}.f button:hover{border-color:var(--o)}.f .on{background:linear-gradient(90deg,var(--o),var(--pk));color:#111;border-color:transparent}
-h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin:26px 0 10px;display:flex;align-items:center;gap:8px}h2:before{content:"";width:18px;height:3px;border-radius:2px;background:var(--o)}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.k{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:14px;position:relative;overflow:hidden}.k:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--a,var(--o))}
-.k b{display:block;font-size:30px;font-weight:900;line-height:1.1}.k span{color:var(--m);font-size:12px}.k.n b{font-size:15px;color:var(--m);font-weight:700;padding:8px 0}
-.card{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:14px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px}
-.card h3{margin:0 0 8px;font-size:14px}.leg{display:flex;gap:12px;flex-wrap:wrap;color:var(--m);font-size:12px;margin-bottom:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-svg{width:100%;height:auto;display:block}svg text{fill:#8b92a0;font-size:10px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--l)}th{color:var(--m);font-size:11px;text-transform:uppercase;letter-spacing:.08em}td.nd,.nd{color:var(--m)}
-.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}.live{background:rgba(52,199,89,.16);color:var(--g)}.warn{background:rgba(255,214,10,.14);color:var(--y)}.off{background:rgba(255,90,95,.14);color:var(--r)}
-.verdict{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--c2);border:1px solid var(--l);border-radius:14px;padding:12px 14px;margin-top:10px}.verdict b{font-size:18px}
-.cal{display:grid;grid-template-columns:110px repeat(5,1fr);gap:4px;font-size:12.5px;min-width:860px}.cal>div{padding:7px 8px;border-radius:8px;background:var(--c)}.cal .h{background:transparent;color:var(--m);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.cal .d{background:var(--c2);font-weight:800}.cal .today{outline:2px solid var(--o)}.cal .past{opacity:.55}
-.pill{display:block;padding:5px 7px;border-radius:7px;margin:2px 0;line-height:1.25}.pill.organic{background:rgba(52,199,89,.15);border-left:3px solid var(--g)}.pill.paid{background:rgba(79,157,255,.16);border-left:3px solid var(--b)}.pill.check{background:rgba(247,140,38,.16);border-left:3px solid var(--o);font-weight:700}
-.scroll{overflow-x:auto}.note{color:var(--m);font-size:12px;margin-top:22px}.btn{background:var(--c2);border:1px solid var(--l);color:var(--t);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
-</style><style>details.sec>summary{list-style:none;cursor:pointer}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary h2:after{content:"\25BE";margin-left:auto;color:var(--m);font-size:14px}details.sec:not([open])>summary h2:after{content:"\25B8"}.ctl{display:flex;gap:8px;margin:0;position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg)}.ctl button{background:var(--c2);border:1px solid var(--l);color:var(--t);padding:7px 12px;border-radius:10px;cursor:pointer;font-weight:700;font-size:12px}.ch{cursor:pointer;user-select:none}.ch:after{content:" \25BE";color:var(--m);font-size:11px}.cc .ch:after{content:" \25B8"}.cc>*:not(h3){display:none}.cc .ch{margin-bottom:0}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}.gcol{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:12px 14px;border-top:3px solid var(--m)}.gcol.risk{border-top-color:var(--r)}.gcol.todo{border-top-color:var(--o)}.gcol.win{border-top-color:var(--g)}.gcol h4{margin:0 0 6px;font-size:13px;color:var(--m);text-transform:uppercase;letter-spacing:.06em}details.ln{border-top:1px solid var(--l)}details.ln:first-of-type{border-top:0}details.ln>summary{cursor:pointer;padding:8px 0;font-size:14px;list-style:none}details.ln>summary::-webkit-details-marker{display:none}details.ln>summary:before{content:"\25B8";color:var(--m);margin-right:6px;font-size:11px}details.ln[open]>summary:before{content:"\25BE"}details.ln p{margin:2px 0 8px 17px;font-size:13px;color:#c5cbd6;line-height:1.45}.row2{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--l);font-size:13.5px}.row2:first-of-type{border-top:0}.row2 small{color:var(--m);text-align:right;font-size:12px;flex:0 0 auto;max-width:48%}.ctx{margin:2px 0 6px 17px;padding-left:16px;font-size:13px;color:#c5cbd6;line-height:1.45}.ctx li{margin:3px 0}details.sci>summary{cursor:pointer;list-style:none;display:inline}details.sci>summary::-webkit-details-marker{display:none}.sb{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(247,140,38,.18);color:#F78C26;border:1px solid rgba(247,140,38,.45);white-space:nowrap}details.sci[open]>summary .sb{background:#F78C26;color:#1a0d00}.sbx{margin:6px 0 8px;padding:10px 12px;background:#101114;border:1px solid var(--l);border-radius:12px}.sbx p{margin:4px 0!important;font-size:13px!important}.ss{color:var(--m)!important;font-size:12px!important}table.scr{width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px}table.scr td{padding:6px;border-top:1px solid #272a31;vertical-align:top}table.scr td:first-child{white-space:nowrap;color:#9aa1ab}.ln2{border-top:1px solid var(--l);padding:8px 0}.ln2:first-of-type{border-top:0}.ln2 b{font-size:14px;font-weight:700}.ln2 p{margin:3px 0 0;font-size:13px;color:#c5cbd6;line-height:1.45}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--c2);border:1px solid var(--l);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--m)}.chip b{color:var(--t);font-weight:600}.mrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.rk{font-weight:800;font-size:13px;color:var(--m)}.mb{font-weight:800;font-size:13px}.mbar{height:6px;background:#272a31;border-radius:99px;overflow:hidden;margin-bottom:8px}.mbar i{display:block;height:100%;border-radius:99px}.cl{font-size:12.5px;margin:0 0 8px}</style><style>#gate{min-height:100vh;display:flex;align-items:center;justify-content:center}#gf{background:#15161a;border:1px solid #272a31;border-radius:20px;padding:30px;width:min(360px,92vw);text-align:center}#gf h2{margin:12px 0 4px;font-size:22px;color:#f3f4f6;letter-spacing:0;text-transform:none}#gf h2:before{display:none}#gf p{color:#9aa1ab;font-size:14px;margin:0 0 16px}#gf input{width:100%;padding:13px;border-radius:12px;border:1px solid #272a31;background:#09090b;color:#f3f4f6;font-size:16px;margin-bottom:10px}#gf button{width:100%;padding:13px;border-radius:12px;border:0;background:#F78C26;color:#1a0d00;font-weight:800;font-size:16px;cursor:pointer}#ge{color:#FF5A5F;font-size:13px;margin-top:10px;min-height:16px}.brain{display:grid;gap:10px}.bi{background:#15161a;border:1px solid #272a31;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}.bi.win{border-left:4px solid #34C759}.bi.risk{border-left:4px solid #FF5A5F}.bi.todo{border-left:4px solid #F78C26}.bi small{color:#9aa1ab;display:block;margin-top:4px;font-size:12px}.idea{background:#1b1d22;border:1px solid #272a31;border-radius:16px;padding:14px}.idea h3{margin:0 0 6px;font-size:15px}.idea b{color:#F78C26}.idea p{margin:4px 0;font-size:13.5px;line-height:1.45}.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(79,157,255,.16);color:#4F9DFF;margin-right:6px}</style></head><body><div id="gate"><form id="gf"><img src="icon.png" alt="" width="56" height="56" style="border-radius:14px"><h2>RTC HQ</h2><p>Private dashboard. Enter your passphrase.</p><input id="pw" type="password" autocomplete="current-password" placeholder="Passphrase" autofocus><button type="submit">Unlock</button><div id="ge"></div></form></div><div class="w" id="app" style="display:none">
-<div class="top"><div><h1>RTC <span>Marketing</span> Dashboard</h1><div class="up" id="up"></div><div class="up" id="age"></div></div>
-<div class="hero"><small>Active users, last 3 days</small><b id="au">-</b><span class="tr fl" id="aut">-</span><small id="aus" style="margin-top:4px;text-transform:none;letter-spacing:0"></small></div></div>
-<div class="f" id="f"></div><div id="o"></div>
-<p class="note">Grey = source not connected (never shown as zero). Firebase and Instagram are daily figures, so "24 hours" shows the latest full day. Data is encrypted in the repository and decrypted in your browser with your passphrase. Claude refreshes that file hourly from Firebase, Metricool, Meta, AdMob and vidIQ, and the "updated" stamp at the top shows how fresh it is. <button class="btn" id="copy">Copy snapshot for Claude</button></p></div>
-<script type="text/plain" id="dash">function e2(x){return x==null?"n/a":Number(x).toFixed(2)}
-function healthHtml(){
- var A=D.app||[],am=D.admob||{},af=D.adfunnel||{},acq=D.acq||{},ev=D.events||{},rc=D.revenuecat||{};
- var sv=function(a,f){var s=0;a.forEach(function(r){s+=f(r)||0});return s};
- function ds(s){var t=new Date(s+'T00:00:00Z');return t.getUTCDate()+'/'+(t.getUTCMonth()+1)}
- function fresh(s){var m=String(s||'').match(/(\d{4}-\d{2}-\d{2})/);if(!m)return '';var n=Math.round((new Date('2026-10-31T00:00:00Z')-new Date(m[1]+'T00:00:00Z'))/864e5);return n}
- function bars(rows,keys,cols,W,H){var n=rows.length,mx=1,i,k;rows.forEach(function(r){var t=0;keys.forEach(function(q){t+=r[q]||0});if(t>mx)mx=t});
-  var pl=26,pb=20,bw=(W-pl)/n,s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img">';
-  s+='<line x1="'+pl+'" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="#272a31"/><text x="0" y="12" fill="#9aa1ab" font-size="10">'+mx+'</text>';
-  rows.forEach(function(r,i){var y=H-pb,x=pl+i*bw+bw*.15,w=bw*.7;keys.forEach(function(q,j){var v=r[q]||0,h=v/mx*(H-pb-16);y-=h;if(v)s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+cols[j]+'" rx="2"><title>'+ds(r.d)+': '+v+'</title></rect>'});
-   if(i%Math.ceil(n/8)==0)s+='<text x="'+(x+w/2)+'" y="'+(H-5)+'" text-anchor="middle" fill="#9aa1ab" font-size="10">'+ds(r.d)+'</text>'});
-  return s+'</svg>'}
- function cum(rows){var t=0;return rows.map(function(r){t+=(r.android_new||0)+(r.ios_new||0);return {d:r.d,c:t}})}
- function lineC(pts,col,W,H){var n=pts.length,mx=pts[n-1].c||1,pl=26,pb=20,xy=pts.map(function(p,i){return [pl+i*(W-pl-6)/(n-1||1),H-pb-p.c/mx*(H-pb-16)]});
-  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block"><text x="0" y="12" fill="#9aa1ab" font-size="10">'+mx+'</text><line x1="'+pl+'" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="#272a31"/>';
-  s+='<polyline fill="none" stroke="'+col+'" stroke-width="3" points="'+xy.map(function(q){return q[0]+','+q[1]}).join(' ')+'"/>';
-  xy.forEach(function(q,i){s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3" fill="'+col+'"><title>'+ds(pts[i].d)+': '+pts[i].c+'</title></circle>';if(i%Math.ceil(n/8)==0)s+='<text x="'+q[0]+'" y="'+(H-5)+'" text-anchor="middle" fill="#9aa1ab" font-size="10">'+ds(pts[i].d)+'</text>'});
-  return s+'</svg>'}
- function pill(t,c){return '<span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:'+c+'22;color:'+c+'">'+t+'</span>'}
- function tile(l,v,sub,c){return '<div class="card" style="padding:12px 14px"><div style="font-size:12px;color:#9aa1ab">'+l+'</div><div style="font-size:26px;font-weight:800;color:'+c+';margin:2px 0">'+v+'</div><div style="font-size:12px;color:#9aa1ab;line-height:1.35">'+sub+'</div></div>'}
- var AL=A,DY=R[cur][1],RL=R[cur][0],last=A[A.length-1];
- A=AL.slice(-DY);var P=AL.slice(-2*DY,-DY);
- var tot=sv(AL,function(r){return r.android_new+r.ios_new});
- var n7=sv(A,function(r){return r.android_new+r.ios_new}),np=sv(P,function(r){return r.android_new+r.ios_new});
- var a7=sv(A,function(r){return r.android_active+r.ios_active}),ap=sv(P,function(r){return r.android_active+r.ios_active});
- var hasP=P.length>0,cmp=function(x){return hasP?'previous period: '+x:'no earlier data'};
- var G='#34C759',Y='#FFB020',RD='#FF5A5F';
- var instC=n7>=np&&n7>0?G:(n7==0?RD:Y), age=fresh(am.asOf);
- var ecpmC=am.last7.ecpm>=am.prev7.ecpm?G:Y, mrC=am.last7.matchRate>=60?G:am.last7.matchRate>=30?Y:RD;
- var cpiTxt=(af.ads&&af.ads[0]&&af.ads[0].installs==null)?'Not measurable yet':'';
- var h='<h2>Health: ads and app</h2><div style="color:#9aa1ab;font-size:12.5px;margin:-4px 0 8px">App numbers follow the range buttons above ('+RL+'). AdMob only gives 7-day figures, so ad numbers do not change with the range.</div>';
- h+='<div class="verdict"><b>App health</b> '+pill(n7+' installs, '+RL+(hasP?' ('+(n7>=np?'up':'down')+' from '+np+')':'')+'',instC)+' '+pill('Active user-days '+a7+(hasP?' (was '+ap+')':''),a7>=ap?G:Y)+' <span style="display:block;margin-top:6px;color:#9aa1ab;font-size:12.5px">Installs have slowed to a trickle since the first week. Nearly all early installs were testers and launch-week posts. GA4 data through '+ds(last.d)+'.</span></div>';
- h+='<div class="g" style="margin-top:10px">'+tile('Total installs, all time',tot,'Android '+sv(AL,function(r){return r.android_new})+' · iPhone '+sv(AL,function(r){return r.ios_new})+' (since 17 Oct)',G)
-  +tile('Installs, '+RL,n7,cmp(np),instC)
-  +tile('Active user-days, '+RL,a7,cmp(ap),'#B06BFF')
-  +tile('Sign-ups',ev.sign_up,'all time','#FF6FA8')
-  +tile('Workouts completed',ev.workout_complete,'all time','#F78C26')
-  +tile('Paying Pro (RevenueCat)',rc.activeSubscriptions,'MRR $'+rc.mrrUsd+'. The real money number.','#4F9DFF')+'</div>';
- h+='<div class="two" style="margin-top:10px"><div class="card"><h3>Downloads per day</h3><div class="leg"><span><i style="background:#34C759"></i>Android</span><span><i style="background:#4F9DFF"></i>iPhone</span></div>'+bars(A,['android_new','ios_new'],['#34C759','#4F9DFF'],420,190)+'</div>'
-  +'<div class="card"><h3>Total downloads, running</h3>'+lineC(cum(AL).slice(-Math.max(DY,2)),'#34C759',420,190)+'</div></div>';
- h+='<div class="card" style="margin-top:10px"><h3>Daily active users</h3>'+bars(A.map(function(r){return {d:r.d,a:r.android_active,i:r.ios_active}}),['a','i'],['#34C759','#4F9DFF'],860,170)+'</div>';
- h+='<div class="verdict" style="margin-top:14px"><b>Ad health</b> '+pill('eCPM €'+e2(am.last7.ecpm)+(am.last7.ecpm>=am.prev7.ecpm?' ▲':' ▼'),ecpmC)+' '+pill('Match rate '+am.last7.matchRate+'%',mrC)+' '+pill('Ads shown '+am.last7.impressions+' (was '+am.prev7.impressions+')',am.last7.impressions>=am.prev7.impressions?G:RD)+' '+pill('CPI: '+(cpiTxt||'€'+(acq.metaSpend/acq.installsAll).toFixed(2)+' blended'),'#9aa1ab')+'<span style="display:block;margin-top:6px;color:#9aa1ab;font-size:12.5px">AdMob read: '+esc(am.source)+(age>2?' · <b style="color:'+Y+'">'+age+' days old, refresh due</b>':'')+'. Requests are going out (400) but almost nothing fills, so ad income is near zero. Likely cause: apps not linked to store listings ("Limited ad serving").</span></div>';
- h+='<div class="g" style="margin-top:10px">'+tile('eCPM, last 7 days','€'+e2(am.last7.ecpm),'prior week €'+e2(am.prev7.ecpm)+'. Tiny sample: '+am.last7.impressions+' impressions.',ecpmC)
-  +tile('Match rate',am.last7.matchRate+'%','Share of ad requests that got an ad. Healthy is far higher.',mrC)
-  +tile('Ad requests, last 7 days',am.last7.requests,'prior week '+am.prev7.requests,'#4F9DFF')
-  +tile('Earnings this month','€'+am.monthToDate.toFixed(2),'last month €'+am.lastMonth.toFixed(2),G)
-  +tile('Meta ad spend this month','€'+(acq.metaSpendMonth||0).toFixed(2),(am.monthToDate==(acq.metaSpendMonth||0)?'Nothing earned or spent yet':am.monthToDate>(acq.metaSpendMonth||0)?'Earnings are higher by €'+(am.monthToDate-(acq.metaSpendMonth||0)).toFixed(2):'Spend is higher than earnings by €'+((acq.metaSpendMonth||0)-am.monthToDate).toFixed(2))+'. Total ever: €'+(af.spend||acq.metaSpend).toFixed(2)+'.',(am.monthToDate>=(acq.metaSpendMonth||0)?G:RD))
-  +tile('Cost per install',cpiTxt||('€'+(acq.metaSpend/acq.installsAll).toFixed(2)),'Needs tagged ad links to measure. See section below.','#B06BFF')+'</div>';
- var H=D.admobHist||[];
- if(H.length){var mx=1.5*Math.max.apply(null,H.map(function(x){return x.ecpm}));
-  h+='<div class="two" style="margin-top:10px"><div class="card"><h3>eCPM by week (€)</h3><svg viewBox="0 0 420 150" style="width:100%">'+H.map(function(x,i){var bh=x.ecpm/mx*100,bx=40+i*(340/H.length)+20,bw=340/H.length-40;return '<rect x="'+bx+'" y="'+(120-bh)+'" width="'+bw+'" height="'+bh+'" fill="#F7C426" rx="4"/><text x="'+(bx+bw/2)+'" y="'+(114-bh)+'" text-anchor="middle" fill="#f3f4f6" font-size="12">€'+x.ecpm.toFixed(2)+'</text><text x="'+(bx+bw/2)+'" y="140" text-anchor="middle" fill="#9aa1ab" font-size="10">'+x.label+'</text>'}).join('')+'</svg></div>'
-  +'<div class="card"><h3>Ads actually shown by week</h3><svg viewBox="0 0 420 150" style="width:100%">'+(function(){var m2=Math.max.apply(null,H.map(function(x){return x.impr}))*1.2||1;return H.map(function(x,i){var bh=x.impr/m2*100,bx=40+i*(340/H.length)+20,bw=340/H.length-40;return '<rect x="'+bx+'" y="'+(120-bh)+'" width="'+bw+'" height="'+Math.max(bh,2)+'" fill="'+(i==H.length-1?'#FF5A5F':'#4F9DFF')+'" rx="4"/><text x="'+(bx+bw/2)+'" y="'+(114-bh)+'" text-anchor="middle" fill="#f3f4f6" font-size="12">'+x.impr+'</text><text x="'+(bx+bw/2)+'" y="140" text-anchor="middle" fill="#9aa1ab" font-size="10">'+x.label+'</text>'}).join('')})()+'</svg></div></div>'}
- return h}
+:root{--bg:#09090b;--card:#141519;--line:#25272e;--t:#f3f4f6;--m:#9aa1ab;--o:#F78C26;--g:#34C759;--b:#4F9DFF;--r:#FF5A5F;--y:#FFC542}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}header img{border-radius:10px}header h1{font-size:20px;margin:0}#upd{color:var(--m);font-size:13px;margin-left:auto}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 14px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{background:none;border:1px solid var(--line);color:var(--m);padding:8px 14px;border-radius:999px;font-weight:600;cursor:pointer;white-space:nowrap;font-size:14px}.tab.on{background:var(--o);color:#1a0d00;border-color:var(--o)}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--m);margin:22px 0 10px}
+.verdict{padding:14px 16px;border-radius:14px;margin-bottom:14px;font-size:15px}.verdict.bad{background:#2a1416;border:1px solid #5a2328}.verdict.good{background:#12261a;border:1px solid #1f5a33}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top:3px solid var(--o)}.tile.bad{border-top-color:var(--r)}.tile.good{border-top-color:var(--g)}.tile.warn{border-top-color:var(--y)}
+.tl{color:var(--m);font-size:13px}.tb{font-size:30px;font-weight:800;margin:2px 0}.ts{color:var(--m);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;overflow-x:auto}.card h3{margin:0 0 12px;font-size:16px}
+.moves{display:grid;gap:10px}.move{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.mn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--o);color:#1a0d00;font-weight:800;display:flex;align-items:center;justify-content:center}.move p{margin:4px 0;color:var(--m);font-size:14px}.move .do,.do{color:var(--t)!important;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--m);font-weight:600}
+.tl2 td:not(:first-child),.tl2 th:not(:first-child){text-align:right;white-space:nowrap}.tl2 td:first-child{min-width:190px}
+.src{display:block;color:var(--m);font-size:11px}.mut{color:var(--m)}.sm{font-size:12px}.bad{color:var(--r)}.foot{color:var(--m);font-size:13px;margin:10px 0 0}.big{font-size:17px;font-weight:700}
+.hb{display:grid;grid-template-columns:minmax(120px,210px) 1fr 80px;gap:10px;align-items:center;margin:7px 0}.hbl{font-size:14px}.hbt{background:#1d1f25;border-radius:6px;height:14px;overflow:hidden}.hbt div{height:14px;border-radius:6px}.hbv{text-align:right;font-weight:700}
+.mrow{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.mm{font-weight:700;padding-top:6px}
+.ch{width:100%;height:auto;display:block}.gl{stroke:#25272e}.ax{fill:#9aa1ab;font-size:13px}.mk{stroke:#F78C26;stroke-dasharray:4 3}.mkt{fill:#F78C26;font-size:13px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--m);margin-bottom:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:#25272e;color:var(--m);font-weight:600;margin-left:6px}.pill.ok{background:#12301c;color:var(--g)}.pill.est{background:#33280f;color:var(--y)}.pill.part{background:#1a2238;color:var(--b)}
+ul{margin:0;padding-left:18px}li{margin:6px 0}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center}#gf{background:#15161a;border:1px solid #272a31;border-radius:20px;padding:30px;width:min(360px,92vw);text-align:center}#gf h2{margin:12px 0 4px;font-size:22px;color:var(--t);text-transform:none;letter-spacing:0}#gf p{color:var(--m);font-size:14px;margin:0 0 16px}#gf input{width:100%;padding:13px;border-radius:12px;border:1px solid #272a31;background:#09090b;color:var(--t);font-size:16px;margin-bottom:10px}#gf button{width:100%;padding:13px;border-radius:12px;border:0;background:var(--o);color:#1a0d00;font-weight:800;font-size:16px;cursor:pointer}#ge{color:var(--r);font-size:13px;margin-top:8px}
+@media(max-width:600px){.tiles{grid-template-columns:1fr 1fr}.tile{padding:12px}.tb{font-size:24px}.tl2 td:first-child{min-width:150px}.hb{grid-template-columns:110px 1fr 64px}}
+</style></head><body>
+<div id="gate"><form id="gf"><img src="icon.png" alt="" width="56" height="56" style="border-radius:14px"><h2>RTC HQ</h2><p>Private dashboard. Enter your passphrase.</p><input id="pw" type="password" autocomplete="current-password" placeholder="Passphrase" autofocus><button type="submit">Unlock</button><div id="ge"></div></form></div>
+<div class="w" id="app" style="display:none"><header><img src="icon.png" alt="" width="34" height="34"><h1>RTC HQ</h1><span id="upd"></span></header><nav id="tabs"></nav><main id="o"></main></div>
+<script type="text/plain" id="dash">/* RTC HQ v2 (27 Dec 2026). One page, six tabs, money first. Reads window.RTC_DATA. */
+(function(){
+var D=window.RTC_DATA, M=D.money, AND='#34C759', IOS='#4F9DFF', ORA='#F78C26', RED='#FF5A5F', PUR='#B06BFF';
+function $(id){return document.getElementById(id)}
+function eur(x,dp){if(x==null)return '–';var n=Number(x);return (n<0?'−':'')+'€'+Math.abs(n).toFixed(dp==null?(Math.abs(n)<10?2:0):dp)}
+function n0(x){return x==null?'–':Number(x).toLocaleString('en-GB')}
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function src(t){return '<span class="src">'+esc(t)+'</span>'}
+var END=D.dataEnd, daily=D.daily;
+function addD(s,n){var d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function win(n){var from=n?addD(END,-n+1):'0000';return daily.filter(function(r){return r.d>=from&&r.d<=END})}
+function sum(rows,k){return rows.reduce(function(s,r){return s+(r[k]||0)},0)}
+var W={w7:win(7),w28:win(28),m6:win(183),all:win(0)};
+function lbl(d){var x=new Date(d+'T12:00:00Z');return x.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getUTCMonth()]}
 
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function brainHtml(){
- var B=D.brain;if(!B)return '';var h='';
- var sub=function(t){return ' <span style="text-transform:none;letter-spacing:0;font-weight:500">'+esc(t)+'</span>'};
- h+='<h2>Summary'+sub(B.asOf)+'</h2>';
- if(B.headline)h+='<div class="verdict"><b style="font-size:16px">'+esc(B.headline)+'</b></div>';
- var groups=[['risk','Needs attention'],['todo','To do'],['win','Going well']];
- h+='<div class="three">'+groups.map(function(g){var L=(B.analysis||[]).filter(function(a){return a.t==g[0]});
-  return '<div class="gcol '+g[0]+'"><h4>'+g[1]+'</h4>'+L.map(function(a){return '<div class="ln2"><b>'+esc(a.text)+'</b>'+(a.more?'<p>'+esc(a.more)+'</p>':'')+'</div>'}).join('')+'</div>'}).join('')+'</div>';
- var T=B.trends;
- if(T){
-  h+='<h2>Trending now'+sub(T.asOf)+'</h2><div class="two">';
-  h+='<div class="card"><h3>Hooks</h3>'+(T.hooks||[]).map(function(x){return '<div class="row2" title="'+esc(x.why)+'"><span>'+esc(x.hook)+'</span><small>'+esc(x.stat)+'</small></div>'}).join('')+'</div>';
-  h+='<div class="card"><h3>Formats and sounds</h3>'+(T.formats||[]).map(function(x){return '<div class="row2"><span>'+esc(x.name)+'</span><small>'+esc(x.short)+'</small></div>'}).join('')+'<div style="height:8px"></div>'+(T.audio||[]).map(function(x){return '<div class="row2"><span>'+(x.url?'<a style="color:var(--b)" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a>':esc(x.name))+'</span><small>'+esc(x.short)+'</small></div>'}).join('')+'</div></div>';
-  if(T.examples&&T.examples.length)h+='<div class="card" style="margin-top:10px"><h3>Posts behind the pattern</h3>'+T.examples.map(function(x){return '<div class="row2"><span><a style="color:var(--b)" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.who)+'</a></span><small>'+esc(x.stat)+'</small></div>'}).join('')+'</div>';
- }
- if(B.ideas&&B.ideas.length){
-  var CONC=[['nsv',/scale|non-scale|weigh-in|weekly line|personal record|badge|\bpr\b/i],['noequip',/no gym|no equipment|home|anywhere|bodyweight/i],['ba',/day 1|week 1|week 4|before|after|\bvs\b|transformation/i],['routine',/winter arc|split|routine|plan|week of/i],['challenge',/90 days|challenge|lock in|stick to/i],['only',/only|biggest mistake|mistake|never|one exercise/i],['mob',/mobility|desk|stiff|posture|hips|stretch/i],['food',/food|meal|protein|eat|macro|calorie|abs/i],['list',/\blist\b|bullets|one by one|line by line|\d lines/i]];
-  var tg=function(t){return CONC.filter(function(c){return c[1].test(t)}).map(function(c){return c[0]})};
-  var TH=((B.trends&&B.trends.hooks)||[]).map(function(x){var m=String(x.stat).match(/(\d+)x/);return {h:x,t:tg(x.hook),x:m?+m[1]:0}});
-  var scored=B.ideas.map(function(i,ix){var it=tg(i.title+' '+i.hook+' '+i.basedOn),best={j:0,h:null,x:0};
-   TH.forEach(function(q){var n=0;q.t.forEach(function(k){if(it.indexOf(k)>=0)n++});var j=(it.length+q.t.length)?2*n/(it.length+q.t.length):0,nm=function(z){return String(z).toLowerCase().replace(/[^a-z0-9 ]/g,'')},qh=nm(q.h.hook).slice(0,14);if(qh.length>=8&&nm(i.title+' '+i.hook).indexOf(qh)>=0)j=1;if(j>best.j||(j==best.j&&n>0&&q.x>best.x))best={j:j,h:q.h,x:q.x}});
-   return {i:i,pct:Math.round(best.j*100),h:best.h,x:best.x,ix:ix}});
-  scored.sort(function(a,b){return b.pct-a.pct||b.x-a.x||a.ix-b.ix});
-  h+='<h2>Ad and video ideas to film'+sub('ranked by how closely they match what is trending now')+'</h2>';
-  h+='<div class="card"><p style="margin:0 0 8px;font-size:13px;color:var(--m)">Match % is my estimate: how many of a trending hook\'s key elements (topic, format, angle) the idea uses. It is not a measured result, but a higher match means the idea copies something already working. Trending data from '+esc((B.trends&&B.trends.asOf)||'?')+'.</p>';
-  h+='<div class="chips">'+TH.slice().sort(function(a,b){return b.x-a.x}).slice(0,5).map(function(q){return '<span class="chip"><b>'+esc((function(z){return z.length>46?z.slice(0,45)+'…':z})(q.h.hook.replace(/"/g,'')))+'</b> '+esc(q.h.stat)+'</span>'}).join('')+'</div></div>';
-  h+='<div class="two" style="margin-top:10px">'+scored.map(function(o,r){var i=o.i,band=o.pct>=80?['Strong','var(--g)']:o.pct>=60?['Good','var(--o)']:['Weak','var(--r)'];
-   return '<div class="idea"><div class="mrow"><span class="rk">#'+(r+1)+'</span><span class="mb" style="color:'+band[1]+'">'+o.pct+'% trend match · '+band[0]+'</span></div><div class="mbar"><i style="width:'+o.pct+'%;background:'+band[1]+'"></i></div>'+(o.h?'<p class="cl">Closest trend: <b>'+esc(o.h.hook)+'</b> <span style="color:var(--m)">('+esc(o.h.stat)+')</span></p>':'<p class="cl">No close trend found</p>')+'<h3><span class="tag">'+esc(i.platform)+'</span>'+esc(i.title)+'</h3><p><b>Hook (0-3s):</b> '+esc(i.hook)+'</p><p><b>On screen:</b> '+esc(i.onScreen)+'</p><p><b>Script:</b> '+esc(i.script)+'</p><p><b>Sound:</b> '+esc(i.sound)+'</p><p><b>CTA:</b> '+esc(i.cta)+'</p><p style="color:var(--m)">Why: '+esc(i.why)+'</p></div>'}).join('')+'</div>';
- }
- var Wk=D.weekly;
- if(Wk){
-  h+='<h2>Weekly content plan'+sub('3 value videos and 1 Sunday app push')+'</h2>';
-  h+='<div class="card"><h3>Sign-off to say at the end of every video</h3><p style="font-size:14px;margin:6px 0"><i>&ldquo;'+esc(Wk.signoff.say)+'&rdquo;</i></p><p style="color:var(--m);font-size:12.5px;margin:4px 0">'+esc(Wk.signoff.onscreen)+'. '+esc(Wk.signoff.tip)+'</p><p style="color:var(--m);font-size:12.5px;margin:4px 0">'+esc(Wk.howto)+'</p><p style="color:var(--m);font-size:12.5px;margin:4px 0"><b>Always add:</b> '+esc((Wk.coreTags||[]).join(' '))+'. <b>Sound:</b> '+esc(Wk.sounds||'')+'</p><p style="color:var(--m);font-size:12px;margin:4px 0">'+esc(Wk.tagNote||'')+' '+esc(Wk.contextNote||'')+'</p></div>';
-  h+='<div class="two" style="margin-top:10px">'+Wk.weeks.map(function(w){return '<div class="card"><h3>'+esc(w.label)+' · '+esc(w.dates)+' · '+esc(w.theme)+'</h3>'+'<p style="color:var(--m);font-size:12.5px;margin:0 0 6px"><b>Week tags:</b> '+esc((w.tags||[]).join(' '))+'</p>'+w.ideas.map(function(i,n){return '<details class="ln"><summary>'+(i.day?esc(i.day)+' '+esc(i.date)+' · ':(n+1)+'. ')+esc(i.title)+' <span class="tag" style="'+(i.sell=='full'?'background:rgba(247,140,38,.18);color:#F78C26':'')+'">'+(i.sell=='full'?'App push':'Small plug')+' · '+i.mins+' min</span></summary><p><b>Say:</b> '+esc(i.hook)+'</p><p><b>Film:</b> '+esc(i.how)+'</p>'+(i.script?'<table class="scr"><tbody>'+i.script.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><i>'+esc(r[2])+'</i></td></tr>'}).join('')+'</tbody></table>':'')+(i.code?'<p><b>Tracking code:</b> '+esc(i.code)+'. Use it as the ad name so installs can be matched to this video.</p>':'')+(i.note?'<p style="color:var(--m);font-size:12.5px">'+esc(i.note)+'</p>':'')+((i.context&&i.context.length)?'<p><b>Context:</b></p><ul class="ctx">'+i.context.map(function(c){if(typeof c==='string')return '<li>'+esc(c)+'</li>';return '<li><details class="sci"><summary>'+esc(c.t)+' <span class="sb">Science</span></summary><div class="sbx"><p><b>Joints and muscles involved:</b> '+esc(c.a)+'</p><p><b>Why:</b> '+esc(c.w)+'</p><p class="ss">'+(c.c?'Source checked this session: ':'Source: ')+esc(c.s)+(c.c?'':'. Not verified against a paper this session.')+'</p></div></details></li>'}).join('')+'</ul><p style="color:var(--m);font-size:12px">Source: '+esc(i.src||'')+'</p>':'')+'<p><b>Tags:</b> '+esc((i.tags||[]).join(' '))+'</p></details>'}).join('')+'</div>'}).join('')+'</div>';
- }
- return h}
-function histHtml(){var B=D.brain,h='';if(!B)return '';var sub=function(t){return ''};
- if(B.history&&B.history.length){
-  h+='<h2>Refresh log</h2><div class="card"><table><tbody>'+B.history.map(function(x){return '<tr><td style="white-space:nowrap">'+esc(x.d)+'</td><td>'+esc(x.summary)+'</td></tr>'}).join('')+'</tbody></table></div>';
- }
- return h}
+/* ---------- totals ---------- */
+var inAll=(M.months.reduce(function(s,m){return s+(m.admob||0)+(m.subs||0)},0)), outAll=M.meta.spend+(M.google.spend||0), net=inAll-outAll;
+var instA=sum(W.all,'a'), instI=sum(W.all,'i');
+var wk=D.retention.weeks.filter(function(w){return w.d1})[D.retention.weeks.filter(function(w){return w.d1}).length-1]||{};
 
-function cpiHtml(){
- var F=D.adfunnel;if(!F)return '';var T=F.targets,h='',fx=function(n){return '€'+n.toFixed(2)},pc=function(n){return (n*100).toFixed(1)+'%'};
- var A=F.ads||[],S=function(k){var t=0,nul=true;A.forEach(function(a){if(a[k]!=null){t+=a[k];nul=false}});return nul?null:t};
- var tot={spend:S('spend')||0,impr:S('impr')||0,plays3s:S('plays3s'),thru:S('thru'),linkClicks:S('linkClicks'),landing:S('landing'),storeClicks:S('storeClicks'),installs:S('installs')};
- var ST=[
-  {k:'skip',n:'Skip rate',sub:'saw the ad but left before 3 seconds',need:'video plays (3s)',min:300,minOf:'impressions',base:tot.impr,v:tot.plays3s==null?null:1-tot.plays3s/Math.max(1,tot.impr),warn:.70,bad:.80,dir:-1,
-   fix:function(v){return 'Your hook is losing '+pc(v)+' of viewers in the first 3 seconds. Fix the first frame, not the app pitch: open on the problem or the result in the first second, put text on screen at 0s, cut any logo intro, and test 3 different openers against each other with the same body.'}},
-  {k:'hold',n:'Hold rate',sub:'watched on after the 3 second hook',need:'ThruPlay / 3s plays',min:50,minOf:'3 second plays',base:tot.plays3s||0,v:(tot.thru==null||!tot.plays3s)?null:tot.thru/tot.plays3s,warn:.30,bad:.15,dir:1,
-   fix:function(v){return 'Only '+pc(v)+' of people who passed the hook stay to the end. The hook works but the middle drags. Shorten to under 15s, show the app on screen by second 4, and put the offer (14 days Pro free, RTCLAUNCH) before the last 3 seconds.'}},
-  {k:'ctr',n:'Link click rate',sub:'clicked the link per view of the ad',need:'link clicks',min:300,minOf:'impressions',base:tot.impr,v:(tot.linkClicks==null||!tot.impr)?null:tot.linkClicks/tot.impr,warn:.008,bad:.004,dir:1,
-   fix:function(v){return 'Only '+pc(v)+' of impressions click through. People watch but are not told what to do. Use a spoken and on-screen call to action ("Free on Google Play, link below"), a button that says Install now, and make the offer the last line.'}},
-  {k:'land',n:'Landing page reach',sub:'clicked, then the download page actually opened',need:'landing page views',min:30,minOf:'link clicks',base:tot.linkClicks||0,v:(tot.landing==null||!tot.linkClicks)?null:tot.landing/tot.linkClicks,warn:.70,bad:.55,dir:1,
-   fix:function(v){return 'Only '+pc(v)+' of ad clicks become a page view. Clicks are being lost before the page loads: slow redirect, in-app browser blocking the redirect, or accidental clicks. Check the /get/ page loads under 2 seconds on mobile data and that Android goes straight to Play.'}},
-  {k:'store',n:'Install button tap',sub:'opened the download page and tapped Google Play or App Store',need:'store button taps',min:30,minOf:'landing page views',base:tot.landing||0,v:(tot.storeClicks==null||!tot.landing)?null:tot.storeClicks/tot.landing,warn:.40,bad:.25,dir:1,
-   fix:function(v){return 'People reach the download page but only '+pc(v)+' tap an install button. The page is the problem, not the ad. Put one big button above the fold, remove the iPhone "coming soon" button for Android visitors, and repeat the offer next to the button.'}},
-  {k:'inst',n:'Store page to install',sub:'opened the store listing and installed',need:'installs from this ad',min:30,minOf:'store page visits',base:tot.storeClicks||0,v:(tot.installs==null||!tot.storeClicks)?null:tot.installs/tot.storeClicks,warn:.30,bad:.10,dir:1,
-   fix:function(v){return 'Only '+pc(v)+' of people who opened the store page installed it (a rule of thumb says about 30% is healthy, 10% is a leak). The ad did its job; the listing lost them. Rewrite the first two screenshots to show the result, not a menu, add a short video, and put the free plus RTCLAUNCH message in the short description.'}}];
- ST.forEach(function(s){
-  if(s.v==null){s.st='none'}
-  else if(s.base<s.min){s.st='early'}
-  else if(s.dir==1){s.st=s.v<s.bad?'bad':(s.v<s.warn?'warn':'ok')}
-  else{s.st=s.v>s.bad?'bad':(s.v>s.warn?'warn':'ok')}});
- /* CPI + trend */
- var cpi=tot.installs?tot.spend/tot.installs:null,trend=null,D2=F.daily||[];
- if(D2.length>=10){var last=D2.slice(-3),prev=D2.slice(-10,-3),sum=function(L,k){return L.reduce(function(a,x){return a+(x[k]||0)},0)};
-  if(sum(last,'installs')>=3&&sum(prev,'installs')>=5){var c1=sum(last,'spend')/sum(last,'installs'),c0=sum(prev,'spend')/sum(prev,'installs');trend={now:c1,before:c0,pct:(c1/c0-1)*100}}}
- var state,msg,cls;
- if(cpi==null){state='Not measurable yet';cls='todo';msg='Spend so far is '+fx(tot.spend)+' and no install can be tied to an ad yet, so there is no real CPI. Dividing by the '+F.blended.installs+' total installs would give a number that means nothing. The three blockers are listed below.'}
- else if(tot.installs<10){state='Too few installs to trust';cls='todo';msg='CPI reads '+fx(cpi)+' but from only '+tot.installs+' installs. Treat it as a hint, not a result.'}
- else if(cpi>=T.pause){state='Pause and fix';cls='risk';msg='CPI is '+fx(cpi)+', above the '+fx(T.pause)+' pause line.'}
- else if(cpi>=T.warn||(trend&&trend.pct>=T.rise)){state='Climbing';cls='risk';msg='CPI is '+fx(cpi)+(trend?' ('+(trend.pct>=0?'+':'')+trend.pct.toFixed(0)+'% over the last 3 days vs the 7 before)':'')+'. Warning line is '+fx(T.warn)+'.'}
- else{state='Healthy';cls='win';msg='CPI is '+fx(cpi)+', under the '+fx(T.warn)+' warning line.'}
- h+='<h2>Ad cost per install'+' <span style="text-transform:none;letter-spacing:0;font-weight:500">'+esc(F.asOf)+'</span></h2>';
- h+='<div class="three"><div class="gcol '+cls+'"><h4>CPI status</h4><div class="bi" style="border:0;padding:4px 0"><b style="font-size:22px">'+esc(state)+'</b><small>'+esc(msg)+'</small></div></div>'
-  +'<div class="gcol"><h4>Spend and cost</h4><div class="row2"><span>Ad spend</span><small>'+fx(tot.spend)+'</small></div><div class="row2"><span>Impressions</span><small>'+tot.impr+'</small></div><div class="row2"><span>Cost per link click</span><small>'+(tot.linkClicks?fx(tot.spend/tot.linkClicks):'n/a')+'</small></div><div class="row2"><span>Cost per install</span><small>'+(cpi==null?'n/a':fx(cpi))+'</small></div></div>'
-  +'<div class="gcol"><h4>Alert lines</h4><div class="row2"><span>Warn at</span><small>'+fx(T.warn)+'</small></div><div class="row2"><span>Pause at</span><small>'+fx(T.pause)+'</small></div><div class="row2"><span>Rising alert</span><small>+'+T.rise+'% in 3 days</small></div></div></div>';
+/* ---------- charts ---------- */
+function weekly(keys){var out=[],cur=null;daily.forEach(function(r){var d=new Date(r.d+'T12:00:00Z'),dw=(d.getUTCDay()+6)%7,start=addD(r.d,-dw);if(!cur||cur.d!==start){cur={d:start};keys.forEach(function(k){cur[k]=0});out.push(cur)}keys.forEach(function(k){cur[k]+=r[k]||0})});return out}
+function bars(rows,keys,cols,opt){opt=opt||{};var W0=1000,H=opt.h||220,pl=34,pb=24,pt=10,n=rows.length,mx=1;rows.forEach(function(r){var t=opt.stack===false?Math.max.apply(null,keys.map(function(k){return r[k]||0})):keys.reduce(function(s,k){return s+(r[k]||0)},0);if(t>mx)mx=t});
+ var bw=(W0-pl)/n,s='<svg viewBox="0 0 '+W0+' '+H+'" class="ch" role="img">';
+ for(var g=0;g<=2;g++){var v=Math.round(mx*g/2),y=H-pb-(H-pb-pt)*g/2;s+='<line x1="'+pl+'" x2="'+W0+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end" class="ax">'+v+'</text>'}
+ rows.forEach(function(r,i){var x=pl+i*bw;if(opt.stack===false){var w=bw*.8/keys.length;keys.forEach(function(k,j){var v=r[k]||0,h=v/mx*(H-pb-pt);if(v)s+='<rect x="'+(x+bw*.1+j*w)+'" y="'+(H-pb-h)+'" width="'+(w-1)+'" height="'+h+'" rx="2" fill="'+cols[j]+'"><title>'+lbl(r.d)+': '+v+'</title></rect>'})}
+  else{var y=H-pb;keys.forEach(function(k,j){var v=r[k]||0,h=v/mx*(H-pb-pt);y-=h;if(v)s+='<rect x="'+(x+bw*.15)+'" y="'+y+'" width="'+(bw*.7)+'" height="'+h+'" rx="2" fill="'+cols[j]+'"><title>week of '+lbl(r.d)+': '+v+'</title></rect>'})}
+  if(i%Math.ceil(n/7)==0)s+='<text x="'+(x+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" class="ax">'+lbl(r.d)+'</text>'});
+ if(opt.mark){var mi=-1;rows.forEach(function(r,i){if(mi<0&&r.d>=opt.mark.d)mi=i});if(mi>=0){var mx2=pl+mi*bw;s+='<line x1="'+mx2+'" x2="'+mx2+'" y1="'+pt+'" y2="'+(H-pb)+'" class="mk"/><text x="'+(mx2+4)+'" y="'+(pt+10)+'" class="mkt">'+esc(opt.mark.t)+'</text>'}}
+ return s+'</svg>'}
+function leg(items){return '<div class="leg">'+items.map(function(i){return '<span><i style="background:'+i[1]+'"></i>'+esc(i[0])+'</span>'}).join('')+'</div>'}
+function hbar(label,v,mx,col,right){var w=mx?Math.max(v?3:0,Math.round(v/mx*100)):0;return '<div class="hb"><div class="hbl">'+esc(label)+'</div><div class="hbt"><div style="width:'+w+'%;background:'+col+'"></div></div><div class="hbv">'+(right!=null?right:n0(v))+'</div></div>'}
+function tile(label,big,sub,tone){return '<div class="tile '+(tone||'')+'"><div class="tl">'+label+'</div><div class="tb">'+big+'</div><div class="ts">'+sub+'</div></div>'}
+function card(title,body,cls){return '<section class="card '+(cls||'')+'"><h3>'+title+'</h3>'+body+'</section>'}
+
+/* ---------- OVERVIEW ---------- */
+function overview(){
+ var h='<div class="verdict '+(net<0?'bad':'good')+'"><b>'+(net<0?'Losing money so far':'Making money')+':</b> '+eur(inAll)+' in, '+eur(outAll)+' out since the first release. 0 paying Pro users. Android ad clicks are not turning into installs.</div>';
+ h+='<div class="tiles">'+tile('Money since launch',eur(net),eur(inAll)+' in · '+eur(outAll)+' out',net<0?'bad':'good')
+  +tile('Installs since launch',n0(instA+instI),'<b style="color:'+AND+'">'+instA+' Android</b> (exact) · <b style="color:'+IOS+'">~'+instI+' iPhone</b> (estimate)','')
+  +tile('Paying Pro users',n0(M.subs.paid),'MRR '+eur(M.subs.mrr)+' · '+M.proStart.realUsers+' got Pro free (promo/rewards)',M.subs.paid?'good':'bad')
+  +tile('New users back next day',wk.d1||'–','week of '+(wk.w||'–')+' · aim: 1 in 4',/^0 /.test(wk.d1||'')?'bad':'')+'</div>';
+ h+='<h2>Do these 3 things</h2><div class="moves">'+D.moves.map(function(m,i){return '<div class="move"><div class="mn">'+(i+1)+'</div><div><b>'+esc(m.t)+'</b><p>'+esc(m.why)+'</p><p class="do">→ '+esc(m.do)+'</p></div></div>'}).join('')+'</div>';
+ /* timeline table */
+ var cols=[['Last 7 days',W.w7,7],['Last 28 days',W.w28,28],['Last 6 months',W.m6,183],['Since launch',W.all,0]];
+ function row(name,f,source){return '<tr><td>'+name+src(source)+'</td>'+cols.map(function(c){return '<td>'+f(c)+'</td>'}).join('')+'</tr>'}
+ var t='<table class="tl2"><tr><th></th>'+cols.map(function(c){return '<th>'+c[0]+'</th>'}).join('')+'</tr>';
+ t+=row('Installs: Android',function(c){return n0(sum(c[1],'a'))},'Google Play');
+ t+=row('Installs: iPhone',function(c){return '~'+n0(sum(c[1],'i'))},'estimate until App Store Connect');
+ t+=row('Google Play page visitors',function(c){return n0(sum(c[1],'v'))},'Google Play');
+ t+=row('Tapped Install on Play',function(c){var v=sum(c[1],'v'),k=sum(c[1],'c');return n0(k)+(v?' <span class="mut">('+Math.round(k/v*100)+'%)</span>':'')},'Google Play');
+ t+=row('Ad spend',function(c){return c[2]==7?'≈'+eur(M.meta.last7est)+'<span class="mut"> est.</span>':c[2]==28?eur(70.92)+'<span class="mut"> to 23 Dec</span>':eur(outAll)},'Meta + Google Ads');
+ t+=row('Ad income (in-app ads)',function(c){return c[2]==7?eur(M.admob7):c[2]==28?'≈'+eur(M.admobMonth):eur(inAll)},'AdMob');
+ t+=row('Subscription income',function(){return eur(0)},'RevenueCat');
+ t+=row('Android installs from ads',function(c){return c[2]==7||c[2]==28?'<span class="bad">0</span>':'0 <span class="mut">(all 17 came before the ads)</span>'},'Google Play: none since ads began 10 Dec');
+ t+='</table>';
+ h+=card('Where we are: last week, last month, 6 months, since launch',t+'<p class="foot">The app is 10 weeks old, so “6 months” and “since launch” are the same for now. Store data runs to '+lbl(END)+'.</p>');
  /* funnel */
- var lab={ok:'Healthy',warn:'Weak',bad:'Leaking',early:'Too early',none:'Not measured'};
- h+='<div class="card" style="margin-top:10px"><h3>Where people drop out</h3>'+ST.map(function(s,i){
-  var val=s.v==null?'—':pc(s.v);
-  var det=s.st=='none'?'<p>Not tracked yet. Needs: '+esc(s.need)+'.</p>':s.st=='early'?'<p>Only '+s.base+' '+s.minOf+' so far. Needs at least '+s.min+' before this rate means anything.</p>':(s.st=='ok'?'<p>Within the healthy range. Nothing to change here.</p>':'<p>'+esc(s.fix(s.v))+'</p>');
-  return '<details class="ln"><summary>'+(i+1)+'. '+esc(s.n)+': <b>'+val+'</b> <span class="tag" style="background:'+({ok:'rgba(52,199,89,.16)',warn:'rgba(247,140,38,.18)',bad:'rgba(255,90,95,.2)'}[s.st]||'rgba(154,161,171,.16)')+';color:'+({ok:'#34C759',warn:'#F78C26',bad:'#FF5A5F'}[s.st]||'#9aa1ab')+'">'+lab[s.st]+'</span></summary><p style="color:var(--m);font-size:12.5px">'+esc(s.sub)+'. Healthy: '+(s.dir==1?'above ':'below ')+pc(s.warn)+'; leaking: '+(s.dir==1?'below ':'above ')+pc(s.bad)+'. Rules of thumb, not your data.</p>'+det+'</details>'}).join('')+'</div>';
- /* diagnosis */
- var firstBad=ST.filter(function(s){return s.st=='bad'})[0]||ST.filter(function(s){return s.st=='warn'})[0],gaps=ST.filter(function(s){return s.st=='none'}),dg='';
- if(firstBad)dg='<p><b>Biggest leak: '+esc(firstBad.n)+'.</b> '+esc(firstBad.fix(firstBad.v))+'</p>';
- else if(!gaps.length&&!ST.filter(function(s){return s.st=='early'}).length)dg='<p>No stage is leaking. If CPI is still high, the cause is audience cost (CPM) rather than the funnel: widen the audience or test a new creative to cut CPM.</p>';
- else dg='<p>No stage has enough data to name the leak yet. The one stage with real data is the link click rate'+(ST[2].v!=null?' ('+pc(ST[2].v)+', which is '+(ST[2].st=='ok'?'healthy':'weak')+')':'')+', from '+tot.impr+' impressions. Everything after the click is unmeasured, so a high CPI could not yet be traced to a cause.</p>';
- var tr=F.tracking,todo=[];
- if(!tr.adTags)todo.push(['Tag every ad link','Add the ad ID to the link (?s=meta&v=AD-NAME) so installs can be matched to one ad. Needs your yes because it edits the ad.']);
- if(!tr.landing)todo.push(['Count the download page','Fire a page view and a store button tap event from rtc-fitness.app/get/ into the GA4 web stream that already exists. In France this needs a consent choice first. Needs your yes before it goes live.']);
- if(!tr.attrib)todo.push(['Match installs to the ad','Play passes the ad tag into GA4 as the first-open source, so ad installs show by campaign and content instead of "(direct)". Comes free once links are tagged.']);
- todo.push(['Video skip and hold','Meta only returns 3 second plays and ThruPlays for video ads. The one ad so far was a boosted post, so run the next ad as a video ad.']);
- todo.push(['Store listing visits','Google Play Console shows listing visitors and install rate; there is no feed from it here. Type the weekly figures into the data and the install stage fills in.']);
- h+='<div class="card" style="margin-top:10px"><h3>What the numbers say</h3>'+dg+(todo.length?'<h3 style="margin-top:12px">To measure the rest</h3>'+todo.map(function(t,i){return '<details class="ln"><summary>'+(i+1)+'. '+esc(t[0])+'</summary><p>'+esc(t[1])+'</p></details>'}).join(''):'')+'<p style="color:var(--m);font-size:12px;margin-top:10px">'+esc(T.src)+' Every rate waits for a minimum sample before it is judged.</p></div>';
-
- /* organic video ranking */
- var V=(D.igposts||[]).filter(function(x){return /reel|video/i.test(x.type)}).concat(D.vids||[]),cpc0=tot.linkClicks?tot.spend/tot.linkClicks:null;
- var R=V.map(function(x){var r=x.reach||x.views||0;return {n:x.name,d:x.d,net:x.net||'Instagram',reach:r,lr:r?(x.likes||0)/r:null,ok:r>=300,url:x.url}});
- var base=R.filter(function(x){return x.ok&&x.lr!=null}),avg=base.length?base.reduce(function(a,x){return a+x.lr},0)/base.length:null;
- R.forEach(function(x){if(avg&&x.ok&&x.lr!=null&&cpc0){x.idx=x.lr/avg;x.cpc=cpc0/x.idx;x.need=x.cpc/T.warn}});
- R.sort(function(a,b){return (a.cpc==null?9e9:a.cpc)-(b.cpc==null?9e9:b.cpc)});
- var spread=base.length>1?(Math.max.apply(null,base.map(function(x){return x.lr}))/Math.min.apply(null,base.map(function(x){return x.lr}))-1):0;
- h+='<div class="card" style="margin-top:10px"><h3>Organic videos ranked by likely CPI if boosted</h3>'
-  +'<p style="color:var(--m);font-size:12.5px;margin:0 0 8px">Organic videos cost nothing to post, so this asks which one would be cheapest to turn into an ad. It starts from your real ad cost per link click'+(cpc0?' ('+fx(cpc0)+')':'')+' and scales it by how well each video held attention compared with your average (likes per person reached). Each video also shows the click-to-install rate you would need to land at '+fx(T.warn)+'. No guessed CPI in euros is shown, because the click-to-install rate is not measured yet.</p>'
-  +(R.length?R.map(function(x,i){var v=x.cpc==null?'<span class="tag" style="background:rgba(154,161,171,.16);color:#9aa1ab">Too early (reach under 300)</span>':'<span class="tag" style="background:'+(x.need<=.25?'rgba(52,199,89,.16);color:#34C759':x.need<=.4?'rgba(247,140,38,.18);color:#F78C26':'rgba(255,90,95,.2);color:#FF5A5F')+'">'+(x.need<=.25?'Good bet':x.need<=.4?'Possible':'Unlikely')+'</span>';
-   return '<details class="ln"><summary>'+(i+1)+'. '+esc(x.n)+' '+v+'</summary><p style="color:var(--m);font-size:12.5px">'+esc(x.net)+', '+esc(x.d)+', reach '+x.reach+(x.lr!=null?', likes per reached '+pc(x.lr):'')+'</p>'+(x.cpc==null?'<p>Needs 300 people reached before it can be rated.</p>':'<p>Estimated cost per link click if boosted: <b>'+fx(x.cpc)+'</b> ('+x.idx.toFixed(2)+'x your average video).</p><p>To reach '+fx(T.warn)+' per install it would need <b>'+pc(Math.min(x.need,9.99))+'</b> of clickers to install.'+(x.need>.4?' That is higher than a landing page plus store listing usually delivers, so treat it as unlikely.':'')+'</p>')+(x.url?'<p><a style="color:var(--b)" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open the video</a></p>':'')+'</details>'}).join(''):'<p>No videos with stats yet.</p>')
-  +'<p style="color:var(--m);font-size:12px;margin-top:10px">'+(base.length<3?'Only '+base.length+' video'+(base.length==1?'':'s')+' can be rated so far, so this is a first read, not a verdict. ':'')+(base.length>1&&spread<.25?'The rated videos are within 25% of each other, which is effectively a tie. ':'')+'It sharpens as the daily refresh adds the new posts (the 25 Oct TikTok and Reel have no stats yet) and once skip rate, link clicks and installs are tracked per video.</p></div>';
+ var v28=sum(W.w28,'v'),i28=sum(W.w28,'a')+sum(W.w28,'i');
+ var F=[['Meta ad link clicks (Dec)',M.meta.linkClicks,ORA],['Link page visits',D.linkPage.android.visits+D.linkPage.iphone.visits,ORA],['Google Play page visitors',v28,AND],['Installs (both phones)',i28,'#9aa1ab'],['Paying Pro',M.subs.paid,RED]];
+ h+=card('The path to money, last 28 days',F.map(function(f){return hbar(f[0],f[1],F[0][1],f[2])}).join('')+'<p class="foot">The leak is between the Play page and Install, and Pro has never been paid for. iPhone visitors go to the App Store, which isn’t shown here until App Store Connect is connected.</p>');
  return h}
 
-/* retention.js (27 Dec 2026, Marketing): Retention panel (Companions, Squads, Tomes, Conquest) + Google Ads panel.
-   Reads D.retention and D.googleAds. Both are optional: if missing, nothing is drawn. ES5 only. */
-function retentionHtml(){
- var R=D.retention;if(!R)return '';
- var au=R.appUsers||0;
- function pc(n){return au?Math.round(n/au*100)+'%':'-'}
- function bar(n,mx,col){var w=mx?Math.max(2,Math.round(n/mx*100)):0;return '<div style="background:#1c1e23;border-radius:6px;height:10px;width:100%"><div style="width:'+w+'%;height:10px;border-radius:6px;background:'+col+'"></div></div>'}
- var h='<h2>Retention: Companions, Squads, Tomes, Conquest</h2>';
- h+='<div class="verdict"><b>'+(R.goal||'')+'</b><span style="color:var(--m);font-size:12px">'+R.window+'. '+(R.testerNote||'')+'</span></div>';
- h+='<div class="g" style="margin-top:10px">'+K('App users',au,'used the app, 28 days','var(--o)')+K('Came back',R.returning,'returning users, 28 days','var(--g)');
- (R.groups||[]).forEach(function(g){h+=K(g.name,g.status=='live'?g.users:null,g.status=='live'?pc(g.users)+' of app users':'',g.color)});
- h+='</div>';
- /* week by week new users -> day 1 -> day 7 */
- if(R.weeks&&R.weeks.length){h+='<div class="card" style="margin-top:10px"><h3>Do new people come back? (real users, testers removed)</h3><table><tr><th>Week</th><th>New real users</th><th>Back on day 1</th><th>Back on day 7</th><th>Note</th></tr>'+R.weeks.map(function(w){return '<tr><td>'+w.w+'</td><td>'+nv(w.n)+'</td><td>'+nv(w.d1)+'</td><td>'+nv(w.d7)+'</td><td class="nd">'+(w.note||'')+'</td></tr>'}).join('')+'</table><div class="up">'+(R.weeksNote||'')+'</div></div>'}
- /* each feature group */
- h+='<div class="two" style="margin-top:10px">';
- (R.groups||[]).forEach(function(g){
-  h+='<div class="card"><h3><span style="color:'+g.color+'">●</span> '+g.name+' <span class="chip '+(g.status=='live'?'live':g.status=='soon'?'warn':'off')+'">'+(g.label||g.status)+'</span></h3>';
-  h+='<div class="nd" style="font-size:12px;margin-bottom:8px">'+(g.why||'')+'</div>';
-  if(g.events&&g.events.length){var mx=0;g.events.forEach(function(e){if(e[3]>mx)mx=e[3]});
-   h+='<table><tr><th>What people did</th><th>Users</th><th>Times</th><th style="width:30%"></th></tr>'+g.events.map(function(e){return '<tr><td>'+e[1]+' <span class="nd" style="font-size:11px">'+e[0]+'</span></td><td><b>'+e[3]+'</b></td><td>'+e[2]+'</td><td>'+bar(e[3],mx,g.color)+'</td></tr>'}).join('')+'</table>'}
-  else h+='<div class="k n" style="margin:4px 0"><b>Not tracked yet</b><span>'+(g.todo||'')+'</span></div>';
-  if(g.watch)h+='<div class="up"><b>Watch:</b> '+g.watch+'</div>';
-  h+='</div>'});
- h+='</div>';
- /* core habit + first run */
- if(R.core){var mc=0;R.core.forEach(function(e){if(e[3]>mc)mc=e[3]});
-  h+='<div class="two" style="margin-top:10px"><div class="card"><h3>Core habit (the reason to come back)</h3><table><tr><th>Action</th><th>Users</th><th>Times</th><th style="width:30%"></th></tr>'+R.core.map(function(e){return '<tr><td>'+e[1]+' <span class="nd" style="font-size:11px">'+e[0]+'</span></td><td><b>'+e[3]+'</b></td><td>'+e[2]+'</td><td>'+bar(e[3],mc,'#B06BFF')+'</td></tr>'}).join('')+'</table></div>';
-  var ob=R.onboarding||[],m0=ob.length?ob[0][2]:0;
-  h+='<div class="card"><h3>First run: where people stop</h3><table><tr><th>Step</th><th>Users</th><th>Of first step</th><th style="width:30%"></th></tr>'+ob.map(function(s){return '<tr><td>'+s[1]+' <span class="nd" style="font-size:11px">'+s[0]+'</span></td><td><b>'+s[2]+'</b></td><td>'+(m0?Math.round(s[2]/m0*100)+'%':'-')+'</td><td>'+bar(s[2],m0,'#4F9DFF')+'</td></tr>'}).join('')+'</table></div></div>'}
- if(R.questions&&R.questions.length)h+='<div class="card" style="margin-top:10px"><h3>Questions to answer each week</h3><ul style="margin:6px 0 0 18px;padding:0">'+R.questions.map(function(q){return '<li style="margin:4px 0">'+q+'</li>'}).join('')+'</ul></div>';
- if(R.gaps&&R.gaps.length)h+='<div class="card" style="margin-top:10px"><h3>Tracking still missing (App &amp; build)</h3><ul style="margin:6px 0 0 18px;padding:0">'+R.gaps.map(function(q){return '<li style="margin:4px 0">'+q+'</li>'}).join('')+'</ul></div>';
- return h}
-function gadsHtml(){
- var G=D.googleAds;if(!G)return '';
- var h='<h2>Google Ads</h2><div class="g">'+K('Account',G.account,G.created,'var(--b)')+K('Campaigns',G.campaigns,'running','var(--o)')+K('Spend','€'+e2(G.spend),'all time','var(--y)')+K('Conversions set up',(G.conversions||[]).length,'actions','var(--g)')+'</div>';
- h+='<div class="card" style="margin-top:10px"><h3>What Google Ads counts as a result</h3><table><tr><th>Event</th><th>Means</th><th>Group</th><th>Android</th><th>iPhone</th></tr>'+(G.conversions||[]).map(function(c){return '<tr><td>'+c.ev+'</td><td>'+c.means+'</td><td>'+c.cat+'</td><td>'+(c.android?'<span class="chip live">On</span>':'<span class="chip off">No</span>')+'</td><td>'+(c.ios?'<span class="chip live">On</span>':'<span class="chip warn">To add</span>')+'</td></tr>'}).join('')+'</table><div class="up">'+(G.note||'')+'</div></div>';
+/* ---------- MONEY ---------- */
+function money(){
+ var h='<div class="tiles">'+tile('Money in, since launch',eur(inAll),'AdMob '+eur(inAll)+' · subscriptions €0','')+tile('Money out, since launch',eur(outAll),'Meta '+eur(M.meta.spend)+' (to '+M.meta.asOf+') · Google €0','')+tile('Net',eur(net),net<0?'losing':'earning',net<0?'bad':'good')+tile('Paying Pro',n0(M.subs.paid),'trials '+M.subs.trials+' · MRR '+eur(M.subs.mrr),'')+'</div>';
+ var mx=Math.max.apply(null,M.months.map(function(m){return Math.max((m.admob||0)+(m.subs||0),m.ads||0)}))||1;
+ h+=card('Money in vs out, by month',M.months.map(function(m){var i=(m.admob||0)+(m.subs||0);return '<div class="mrow"><div class="mm">'+m.m+'</div><div class="mb">'+hbar('In',i,mx,AND,m.admob==null?'–':eur(i))+hbar('Out',m.ads||0,mx,RED,m.ads==null?'–':eur(m.ads))+(m.note?'<div class="mut sm">'+esc(m.note)+'</div>':'')+'</div></div>'}).join(''));
+ h+=card('What it takes to break even',
+   '<p class="big">'+esc(D.breakEven)+'</p><p>In-app ads earned '+eur(M.admob7)+' in the last 7 days (about €0.02 a day). They only matter once there are hundreds of daily users. <b>Subscriptions are the money.</b></p>'
+  +'<table><tr><th>Pro price</th><td>'+esc(M.subs.price)+'</td></tr><tr><th>Ever paid</th><td>0 subscriptions, 0 trials started through the store</td></tr><tr><th>Got Pro free</th><td>'+M.proStart.realUsers+' real users (plus '+M.proStart.testers+' testers): promo codes, rewards</td></tr><tr><th>Next chance</th><td>NEWME2027 two-week Pro users reach the end of their free time in January: that is the first real “will they pay” moment.</td></tr></table>');
  return h}
 
-var CS={};try{CS=JSON.parse(localStorage.getItem('rtccol2')||'{}')}catch(e){}
-function saveCS(){try{localStorage.setItem('rtccol2',JSON.stringify(CS))}catch(e){}}
-function collapsify(){
- var o=document.getElementById('o'),kids=[].slice.call(o.childNodes),fr=document.createDocumentFragment(),cur=null;
- kids.forEach(function(n){
-  if(n.nodeType==1&&n.tagName=='H2'){
-   var key='s:'+n.textContent.replace(/\s+/g,' ').trim().slice(0,40);
-   cur=document.createElement('details');cur.className='sec';cur.setAttribute('data-k',key);
-   if(CS[key]===false||(CS[key]===undefined&&/^s:(Health|Summary|Retention|Trending now|Ad and video ideas)/.test(key))||key.indexOf('s:Health')==0)cur.setAttribute('open','');
-   var s=document.createElement('summary');s.appendChild(n);cur.appendChild(s);
-   var b=document.createElement('div');b.className='secb';cur.appendChild(b);cur._b=b;
-   (function(d,k){d.addEventListener('toggle',function(){CS[k]=!d.open;saveCS()})})(cur,key);
-   fr.appendChild(cur)}
-  else if(cur){cur._b.appendChild(n)}else{fr.appendChild(n)}});
- o.innerHTML='';
- var ctl=document.createElement('div');ctl.className='ctl';
- ctl.innerHTML='<button type="button" data-a="0">Collapse all</button><button type="button" data-a="1">Expand all</button>';
- ctl.addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(a==null)return;[].forEach.call(o.querySelectorAll('details.sec'),function(d){if(a=='1')d.setAttribute('open','');else d.removeAttribute('open')});[].forEach.call(o.querySelectorAll('.cc'),function(c){if(a=='1'){c.classList.remove('cc')}});if(a=='1'){var k;for(k in CS){if(k.indexOf('c:')==0)delete CS[k]}saveCS()}});
- o.appendChild(ctl);o.appendChild(fr);}
+/* ---------- INSTALLS & ADS ---------- */
+function installs(){
+ var wkrows=weekly(['a','i','v','c']);
+ var h='<div class="tiles">'+tile('Android installs since launch',n0(instA),'Google Play, exact','')+tile('iPhone installs since 3 Dec','~'+n0(instI),'RevenueCat stand-in (includes tests)','')+tile('Play page → Install, before ads',pct(0,'2026-12-09'),'visitors who tapped Install','')+tile('Play page → Install, since ads',pct('2026-12-10'),'0 of ~330 visitors','bad')+'</div>';
+ h+=card('Installs per week',leg([['Android (Google Play)',AND],['iPhone (estimate)',IOS]])+bars(wkrows,['a','i'],[AND,IOS],{mark:{d:'2026-12-07',t:'Meta ads start'}}));
+ h+=card('Google Play: visitors vs install taps per week',leg([['Visitors',ORA],['Tapped Install',AND]])+bars(wkrows,['v','c'],[ORA,AND],{stack:false,mark:{d:'2026-12-07',t:'Meta ads start'}})+'<p class="foot">Ad traffic tripled visitors but install taps went to zero: the people clicking the ad on Android were not people wanting the app.</p>');
+ var mt=M.meta;
+ h+=card('Meta ads (to '+mt.asOf+')','<table><tr><th>Spend</th><td>'+eur(mt.spend)+'</td></tr><tr><th>Impressions</th><td>'+n0(mt.impr)+'</td></tr><tr><th>Link clicks</th><td>'+n0(mt.linkClicks)+' · '+eur(mt.spend/mt.linkClicks)+' each</td></tr><tr><th>Landing page views</th><td>'+n0(mt.landing)+'</td></tr><tr><th>Clicks on Android</th><td>about '+Math.round(mt.androidShareOfClicks*100)+'% (from link page visits: '+D.linkPage.android.visits+' Android vs '+D.linkPage.iphone.visits+' iPhone)</td></tr><tr><th>Status</th><td>'+esc(mt.running)+'</td></tr></table>');
+ h+=card('Google Ads','<p>Account set up 27 Dec. No campaign yet, €0 spent. It counts installs, sign-ups, Pro starts, workouts, meal days, Squads and companions as results (Android now; iPhone to add).</p>');
+ h+=card('Social following','<table><tr><th>Instagram</th><td>'+n0(D.social.instagram)+'</td></tr><tr><th>TikTok</th><td>'+n0(D.social.tiktok)+'</td></tr><tr><th>YouTube</th><td>'+n0(D.social.youtube)+'</td></tr></table>');
+ return h}
+function pct(from,to){var r=daily.filter(function(x){return (!from||x.d>=from)&&(!to||x.d<=to)}),v=sum(r,'v'),c=sum(r,'c');return v?Math.round(c/v*100)+'%':'–'}
 
-function nv(x){return x==null?'<span class="nd">-</span>':x}
+/* ---------- USERS & RETENTION ---------- */
+function users(){
+ var R=D.retention,U=D.users;
+ var h='<div class="tiles">'+tile('Monthly active Android devices',n0(U.playMAD),'Google Play','')+tile('People who used the app (28 days)',n0(U.gaUsers28),'Google Analytics · partial','')+tile('Came back (28 days)',n0(U.gaReturning28),'returning users · partial','')+tile('Back next day (latest week)',wk.d1||'–','aim: 1 in 4',/^0 /.test(wk.d1||'')?'bad':'')+'</div>';
+ h+=card('Do new people come back?','<table><tr><th>Week</th><th>New real users</th><th>Back day 1</th><th>Back day 7</th></tr>'+R.weeks.map(function(w){return '<tr><td>'+w.w+'</td><td>'+n0(w.n)+'</td><td>'+(w.d1||'–')+'</td><td>'+(w.d7||'–')+'</td></tr>'}).join('')+'</table><p class="foot">From the Monday analytics reports, test devices removed.</p>');
+ var fr=R.firstRun,m0=fr[0][1];
+ h+=card('First session: where people stop',fr.map(function(s){return hbar(s[0],s[1],m0,IOS)}).join('')+'<p class="foot">Most people finish set-up, then leave before their first win. This is the biggest fix for retention.</p>');
+ h+='<h2>Features built to bring people back</h2><div class="grid4">'+R.features.map(function(f){var mx=f.steps.length?f.steps[0][1]:0;return '<section class="card"><h3><span style="color:'+f.color+'">●</span> '+f.name+' <span class="pill">'+f.status+'</span></h3>'+(f.steps.length?f.steps.map(function(s){return hbar(s[0],s[1],mx,f.color)}).join(''):'<p class="mut">Launches 22 Jan. No tracking events yet (asked App & build).</p>')+'</section>'}).join('')+'</div>';
+ h+=card('Core habit (28 days)',R.habit.map(function(x){return hbar(x[0]+' · '+x[2]+' people',x[1],R.habit[0][1],PUR,n0(x[1])+' times')}).join(''));
+ var act=daily.filter(function(r){return r.act!=null});var ws=[],cur=null;act.forEach(function(r){var d=new Date(r.d+'T12:00:00Z'),dw=(d.getUTCDay()+6)%7,st=addD(r.d,-dw);if(!cur||cur.d!==st){cur={d:st,act:0};ws.push(cur)}cur.act+=r.act});
+ h+=card('Active user-days per week (Google Analytics, partial)',bars(ws,['act'],[PUR])+'<p class="foot">'+esc(R.note)+'</p>');
+ return h}
 
-var R=[["24 hours",1],["3 days",3],["7 days",7],["Month",30],["Year",365],["All time",99999]],cur=2,D=window.RTC_DATA;
-function iso(d){return d.toISOString().slice(0,10)}
-function addDays(s,n){var d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return iso(d)}
-function inRange(rows,end,days){var from=addDays(end,-days+1);return rows.filter(function(r){return r.d>=from&&r.d<=end})}
-function sum(a,f){return a.reduce(function(s,r){return s+(f(r)||0)},0)}
-function K(l,v,s,c){return v==null?'<div class="k n"><b>No data yet</b><span>'+l+'</span></div>':'<div class="k" style="--a:'+(c||'var(--o)')+'"><b>'+v+'</b><span>'+l+(s?' · '+s:'')+'</span></div>'}
-function lbl(d){var x=new Date(d+'T12:00:00Z');return x.getUTCDate()+'/'+(x.getUTCMonth()+1)}
-function nice(m){return m<=3?Math.max(1,Math.ceil(m)):Math.ceil(m/3)*3}
-function grid(max,W,H,pl,pb){var s='',st=max<=3?1:max/3,n=max<=3?max:3;for(var g=0;g<=n;g++){var v=g*st,y=(H-pb)-(H-pb-14)*v/max;s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#272a31"/><text x="0" y="'+(y+3)+'">'+v+'</text>'}return s}
-function stacked(rows,series,cols,names){
- if(!rows.length)return '<div class="nd">No data in this range</div>';
- var W=560,H=190,pl=28,pb=26,n=rows.length,bw=Math.max(6,Math.min(46,(W-pl)/n-6)),max=1;
- rows.forEach(function(r){var t=0;series.forEach(function(s){t+=r[s]||0});if(t>max)max=t});max=nice(max);
- var h='<svg viewBox="0 0 '+W+' '+H+'">';
- h+=grid(max,W,H,pl,pb);
- var step=Math.ceil(n/12);
- rows.forEach(function(r,i){var x=pl+(i+.5)*((W-pl)/n)-bw/2,y0=H-pb,tot=0;
-  series.forEach(function(s,j){var v=r[s]||0,hh=(H-pb-14)*v/max;tot+=v;if(v>0)h+='<rect x="'+x+'" y="'+(y0-hh)+'" width="'+bw+'" height="'+hh+'" rx="3" fill="'+cols[j]+'"><title>'+r.d+' · '+names[j]+': '+v+'</title></rect>';y0-=hh});
-  if(tot>0&&n<=16)h+='<text x="'+(x+bw/2)+'" y="'+(y0-3)+'" text-anchor="middle" style="fill:#e6e8ec;font-weight:700">'+tot+'</text>';
-  if(i%step==0)h+='<text x="'+(x+bw/2)+'" y="'+(H-8)+'" text-anchor="middle">'+lbl(r.d)+'</text>'});
- return h+'</svg>'}
-function line(rows,f,col){
- if(rows.length<2)return stacked(rows.map(function(r){return {d:r.d,v:f(r)}}),['v'],[col],['value']);
- var W=560,H=190,pl=28,pb=26,n=rows.length,max=1;rows.forEach(function(r){if(f(r)>max)max=f(r)});max=nice(max);
- var pts=rows.map(function(r,i){return [pl+i*((W-pl-24)/(n-1)),(H-pb)-(H-pb-14)*f(r)/max,r]});
- var h='<svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="gr'+col.slice(1)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".45"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>';
- h+=grid(max,W,H,pl,pb);
- var d='M'+pts.map(function(p){return p[0]+','+p[1]}).join(' L');
- h+='<path d="'+d+' L'+pts[n-1][0]+','+(H-pb)+' L'+pts[0][0]+','+(H-pb)+'Z" fill="url(#gr'+col.slice(1)+')"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/>';
- var step=Math.ceil(n/12);pts.forEach(function(p,i){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="'+col+'"><title>'+p[2].d+': '+f(p[2])+'</title></circle>';if(i%step==0)h+='<text x="'+p[0]+'" y="'+(H-8)+'" text-anchor="middle">'+lbl(p[2].d)+'</text>'});
- return h+'</svg>'}
-function render(){
- var days=R[cur][1],app=D.app,end=app[app.length-1].d;
- app.forEach(function(r){r.act=(r.android_active||0)+(r.ios_active||0);r.nw=(r.android_new||0)+(r.ios_new||0)});
- var rows=inRange(app,end,days),ig=inRange(D.instagram.daily,D.instagram.daily[D.instagram.daily.length-1].d,days);
- var nA=sum(rows,function(r){return r.android_new}),nI=sum(rows,function(r){return r.ios_new}),all=sum(app,function(r){return r.nw}),act=sum(rows,function(r){return r.act});
- var last3=inRange(app,end,3),prev3=inRange(app,addDays(end,-3),3),a=sum(last3,function(r){return r.act}),b=sum(prev3,function(r){return r.act});
- document.getElementById('au').textContent=a;var t=document.getElementById('aut'),dl=a-b,pc=b?Math.round(dl/b*100):0;
- t.className='tr '+(dl>0?'up2':dl<0?'dn':'fl');t.textContent=(dl>0?'▲ +':dl<0?'▼ ':'▬ ')+pc+'% vs prior 3 days';
- document.getElementById('aus').textContent='Daily actives added up ('+b+' in the 3 days before)';
- var am=D.admob,acq=D.acq,arpu=am.monthToDate/acq.activeUsers30d,cpi=acq.metaSpend/acq.installsAll,ratio=arpu/cpi;
- var h='<h2>App growth (Firebase, live)</h2><div class="g">'+K('New installs',nA+nI,R[cur][0],'var(--g)')+K('Android new',nA,'','#34C759')+K('iPhone new',nI,'','var(--b)')+K('Total installs',all,'since 17 Oct','var(--o)')+K('Active user-days',act,R[cur][0],'var(--p)')+K('Sign-ups',D.events.sign_up,'all time','var(--pk)')+'</div>';
- h+='<div class="two" style="margin-top:10px"><div class="card"><h3>New installs per day</h3><div class="leg"><span><i style="background:#34C759"></i>Android</span><span><i style="background:var(--b)"></i>iPhone</span></div>'+stacked(rows,['android_new','ios_new'],['#34C759','#4F9DFF'],['Android','iPhone'])+'</div>';
- h+='<div class="card"><h3>Active users per day</h3><div class="leg"><span><i style="background:var(--p)"></i>Android + iPhone</span></div>'+line(rows,function(r){return r.act},'#B06BFF')+'</div></div>';
- h+='<h2>Monetisation: ad income vs acquisition</h2><div class="g">'+K('AdMob earnings, this month','€'+am.monthToDate.toFixed(2),'so far','var(--g)')+K('eCPM, last 7 days','€'+e2(am.last7.ecpm),(am.last7.ecpm>=am.prev7.ecpm?'▲':'▼')+' vs €'+e2(am.prev7.ecpm)+' prior week','var(--y)')+K('Impressions, last 7 days',am.last7.impressions,'was '+am.prev7.impressions+' prior week','var(--o)')+K('Match rate',am.last7.matchRate+'%','low = ads not filling','var(--r)')+K('Income per active user','€'+arpu.toFixed(3),'month so far','var(--pk)')+K('Cost per install (blended)','€'+cpi.toFixed(3),'Meta €'+acq.metaSpend.toFixed(2)+' / '+acq.installsAll+' installs','var(--b)')+K('Paying Pro subscribers (RevenueCat)',D.revenuecat.activeSubscriptions,D.revenuecat.activeTrials+' trials. MRR $'+D.revenuecat.mrrUsd+'. 1 manual lifetime grant (not a purchase).','var(--p)')+K('Pro starts (app event, not payments)',acq.proStartUsers+' of '+acq.proCohortInstalls,'Unverified: may include your own test. Real subscribers are in RevenueCat.','var(--p)')+'</div>';
- var good=ratio>=1,tr=am.last7.ecpm>=am.prev7.ecpm;
- h+='<div class="verdict"><span class="chip '+(good?'live':'off')+'">'+(good?'POSITIVE':'NEGATIVE (early)')+'</span><b>Each user earns €'+arpu.toFixed(3)+' vs €'+cpi.toFixed(3)+' to acquire = '+Math.round(ratio*100)+'% of cost back</b><span class="chip '+(tr?'live':'warn')+'">eCPM trend '+(tr?'up':'down')+'</span><span style="color:var(--m);font-size:12px">'+acq.note+' Only '+am.last7.impressions+' ad impressions in the last 7 days ('+am.prev7.impressions+' the week before), so eCPM is unreliable until traffic builds.</span></div>';
- h+='<div class="card" style="margin-top:10px"><h3>eCPM by ad network and format (last 7 days)</h3><table><tr><th>Network and format</th><th>Impressions</th><th>eCPM</th></tr>'+am.formats.map(function(f){return '<tr><td>'+f[0]+'</td><td>'+f[1]+'</td><td>'+(f[1]?'€'+f[2].toFixed(2):'<span class="nd">no fill</span>')+'</td></tr>'}).join('')+'</table><div class="up">'+am.apps+' '+am.unity+'</div></div>';
- var s=D.social;
- h+='<h2>Social channels</h2><div class="card scroll"><table><tr><th>Platform</th><th>Status</th><th>Followers</th><th>Views / reach ('+R[cur][0]+')</th><th>Next step</th></tr>'
- +'<tr><td>Instagram</td><td><span class="chip live">Live</span></td><td>'+s.instagram.followers+'</td><td>'+sum(ig,function(r){return r.views})+' views / '+sum(ig,function(r){return r.reach})+' reach</td><td class="nd">Add bio link; link to Meta ads</td></tr>'
- +'<tr><td>TikTok</td><td><span class="chip live">Live</span></td><td>'+s.tiktok.followers+'</td><td>'+(D.tiktokposts||[]).reduce(function(a,p){return a+p.views},0)+' views, '+(D.tiktokposts||[]).length+' videos tracked</td><td class="nd">Vary hooks; views flat at about 780</td></tr>'
- +'<tr><td>YouTube Shorts</td><td><span class="chip live">Connected</span></td><td>'+s.youtube.subs+' subs</td><td>'+s.youtube.views+' total views, '+s.youtube.videos+' videos</td><td class="nd">Daily views not exposed yet</td></tr>'
- +'<tr><td>Facebook</td><td><span class="chip off">Not connected for data</span></td><td class="nd">-</td><td class="nd">No data yet</td><td class="nd">Connect the page in Metricool</td></tr></table></div>';
- var igp=D.igposts||[],pr=igp.filter(function(p){return p.d>=addDays(D.today,-days+1)&&p.d<=D.today}),shown=pr.length?pr:igp;
- h+='<div class="two" style="margin-top:10px"><div class="card"><h3>Instagram reach per day <span class="nd" style="font-weight:400">(people reached; spikes are posts. Instagram reports each day once it has ended, so the latest point is yesterday or the day before)</span></h3>'+line(ig,function(r){return r.reach},'#F78C26')+'</div><div class="card"><h3>Views per post</h3><div class="leg"><span><i style="background:#FF4F9A"></i>Views</span></div>'+stacked(igp.map(function(p){return {d:p.d,views:p.views,reach:p.reach}}),['views'],['#FF4F9A'],['Views'])+'</div></div>';
- h+='<h2>Instagram posts breakdown</h2><div class="card scroll"><table><tr><th>Posted</th><th>Type</th><th>Post</th><th>Views</th><th>Reach</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Saves</th><th>Avg watch</th><th>3s view rate</th><th>Follows</th><th>Profile visits</th></tr>'+shown.map(function(p){return '<tr><td>'+lbl(p.d)+'</td><td>'+p.type+'</td><td><a href="'+p.url+'" target="_blank" style="color:var(--t)">'+p.name+'</a></td><td><b>'+p.views+'</b></td><td>'+p.reach+'</td><td>'+p.likes+'</td><td>'+(p.comments==null?'<span class="nd">-</span>':p.comments)+'</td><td>'+nv(p.shares)+'</td><td>'+nv(p.saves)+'</td><td>'+(p.avgWatch==null?'<span class="nd">-</span>':Number(p.avgWatch).toFixed(1)+'s')+'</td><td>'+(p.viewRate==null?'<span class="nd">-</span>':Math.round(p.viewRate)+'%')+'</td><td>'+nv(p.follows)+'</td><td>'+(p.profileVisits==null?'<span class="nd">in app</span>':'<b>'+p.profileVisits+'</b>')+'</td></tr>'}).join('')+'</table><div class="up">'+(pr.length?'Posts published in the selected range.':'No posts were published in this range, so all posts to date are shown.')+' Profile visits per reel are not in Instagram\'s data feed: open the reel in the Instagram app, tap View insights and read Profile activity, then tell the refresh chat the number and it is kept here. 3s view rate = share of views that watched past 3 seconds. The daily chart above is account reach; views per day only exist from 10 Oct, so reach is used. Posts before the app launch (3 Sep, 7 Sep) are personal/dad-training content, the 28 Sep carousel is the beta tester call.</div></div>';
- h+='<h2>TikTok videos breakdown</h2><div class="card scroll"><table><tr><th>Posted</th><th>Video</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Watched to end</th><th>Avg watch</th></tr>'+(D.tiktokposts||[]).map(function(p){return '<tr><td>'+(p.d=='earlier'?'Earlier':lbl(p.d))+'</td><td><a href="'+p.url+'" target="_blank" style="color:var(--t)">'+p.name+'</a></td><td><b>'+(p.views==null?'-':p.views)+'</b></td><td>'+(p.likes==null?'-':p.likes)+'</td><td>'+(p.comments==null?'-':p.comments)+'</td><td>'+(p.shares==null?'-':p.shares)+'</td>'+(p.fullRate==null?'<td>-</td>':'<td>'+Math.round(p.fullRate)+'%</td>')+(p.avgWatch==null?'<td>-</td>':'<td>'+Number(p.avgWatch).toFixed(1)+'s</td>')+'</tr>'}).join('')+'</table><div class="up">Source: Metricool. Only videos with stats returned are shown.</div></div>';
- h+='<h2>Funnel: video to download</h2><div class="g">'+K('Views to bio-click ratio',null)+K('Bio link clicks',null)+K('Store page visits',null)+K('Store downloads',null)+K('Paid subscribers',D.subs)+K('RTCLAUNCH users',D.promo)+'</div>';
- var w=D.posts.filter(function(p){return p.views>=500&&p.clicks!=null}).map(function(p){p.score=(p.clicks||0)/p.views*1000;return p}).sort(function(x,y){return y.score-x.score});
- h+='<h2>Best hook so far</h2><div class="verdict"><b>'+(w.length?w[0].name+' ('+w[0].score.toFixed(1)+' bio clicks per 1,000 views)':'Waiting for 3 days of post data')+'</b><span style="color:var(--m);font-size:12px">Rule: '+D.rules.winner+'</span></div>';
- var plan=D.plan,days2=[];plan.forEach(function(p){if(days2.indexOf(p.d)<0)days2.push(p.d)});days2.sort();
- var cols=['Instagram','TikTok','YouTube','Facebook','Paid'];
- function colOf(p){return (p.kind=='paid'||p.net=='Meta Ads'||p.net=='Google Ads')?'Paid':p.net}
- h+='<h2>Release plan: organic then paid</h2><div class="card scroll"><div class="cal"><div class="h">Date</div>'+cols.map(function(c){return '<div class="h">'+c+'</div>'}).join('');
- days2.forEach(function(d){var cls=(d==D.today?' today':d<D.today?' past':''),x=new Date(d+'T12:00:00Z');
-  var chk=plan.filter(function(p){return p.d==d&&p.kind=='check'});
-  h+='<div class="d'+cls+'">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()]+' '+lbl(d)+'</div>';
-  if(chk.length){var oth=plan.filter(function(p){return p.d==d&&p.kind!='check'});h+='<div style="grid-column:span 5"><span class="pill check">'+chk[0].what+'</span>'+oth.map(function(p){return '<span class="pill '+p.kind+'">'+p.net+': '+p.what+'</span>'}).join('')+'</div>';return}
-  cols.forEach(function(c){h+='<div>'+plan.filter(function(p){return p.d==d&&colOf(p)==c}).map(function(p){return '<span class="pill '+p.kind+'" title="'+p.code+'">'+(p.kind=='paid'?p.net+': ':'')+p.what+'</span>'}).join('')+'</div>'})});
- h+='</div></div><p class="up">Green = organic post. Blue = paid ad. Orange = decision day. R1 to R5 is your ranking (R1 goes first). The paid slot on 29 Oct is filled by whichever hook wins the 3-day check above. Nothing is scheduled or posted until you say so.</p>';
- h=healthHtml()+brainHtml()+retentionHtml()+cpiHtml()+gadsHtml()+h+histHtml();document.getElementById('o').innerHTML=h;collapsify();
- document.getElementById('f').innerHTML=R.map(function(r,i){return '<button class="'+(i==cur?'on':'')+'" data-i="'+i+'">'+r[0]+'</button>'}).join('');
- document.getElementById('up').textContent='Data updated '+D.updated;
- var ageH=Math.round((Date.now()-new Date(D.updated.slice(0,16).replace(' ','T')+':00+02:00').getTime())/36e5);
- document.getElementById('age').innerHTML=ageH>30?'<span class="chip warn">Data is about '+ageH+' h old. Next refresh is due.</span>':'<span class="chip live">Fresh</span>'}
-document.getElementById('f').addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!=null){cur=+i;render()}});
-document.getElementById('copy').addEventListener('click',function(){var ta=document.createElement('textarea');ta.value=JSON.stringify(D);document.body.appendChild(ta);ta.select();try{document.execCommand('copy');this.textContent='Copied. Paste it in the Claude chat'}catch(e){}document.body.removeChild(ta)});
-if(D){render()}else{document.getElementById('o').textContent='data.js missing - keep it in the same folder as this page.'}
-</script><script>(function(){var f=document.getElementById('gf'),pw=document.getElementById('pw'),er=document.getElementById('ge');function b(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})}async function go(p){var r=await fetch('data.enc.json?'+Date.now());var e=await r.json();var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(e.salt),iterations:e.iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(e.iv)},key,b(e.ct));window.RTC_DATA=JSON.parse(new TextDecoder().decode(pt));document.getElementById('gate').style.display='none';document.getElementById('app').style.display='block';var sc=document.createElement('script');sc.text=document.getElementById('dash').textContent;document.body.appendChild(sc);try{localStorage.setItem('rtchq',p)}catch(x){}}f.addEventListener('submit',function(ev){ev.preventDefault();er.textContent='';go(pw.value).catch(function(){er.textContent='Wrong passphrase or data unavailable.';try{localStorage.removeItem('rtchq')}catch(x){}})});var sv=null;try{sv=localStorage.getItem('rtchq')}catch(x){}if(sv){go(sv).catch(function(){})}})();</script></body></html>
+/* ---------- HEALTH ---------- */
+function health(){
+ var Hh=D.health;
+ var h='<div class="tiles">'+tile('Android crashes (28 days)',n0(Hh.crashes.events),Hh.crashes.users+' people affected',Hh.crashes.events?'warn':'good')+tile('Store ratings','–',esc(Hh.rating),'')+tile('Ad fill rate',Hh.admobMatch+'%','AdMob match rate, last 7 days','good')+tile('Paying users','0','the app is not yet a business','bad')+'</div>';
+ h+=card('Crashes',"<p>"+esc(Hh.crashes.issues)+"</p><p class='do'>→ App & build: guard the voice-logging permission check (null permission state).</p>");
+ h+=card('Data health','<ul><li><b>Google Analytics undercounts.</b> It misses people in Europe and the UK who haven’t answered the consent form, so use it for behaviour, not for counting installs.</li><li><b>RevenueCat “customers” are not installs.</b> Its Android count is mostly your own test installs (France) and Google’s test robots (US) on release days.</li><li><b>iPhone installs are an estimate</b> until App Store Connect is connected.</li><li><b>Testers aren’t filtered</b> from feature numbers yet (needs the tester property registered in Google Analytics).</li></ul>');
+ return h}
+
+/* ---------- SOURCES ---------- */
+function sources(){
+ return card('Where every number comes from','<table><tr><th>Number</th><th>Source</th><th>Trust</th><th>Note</th></tr>'+D.sources.map(function(s){return '<tr><td>'+esc(s[0])+'</td><td>'+esc(s[1])+'</td><td><span class="pill '+(s[2]=='exact'?'ok':s[2]=='estimate'?'est':'part')+'">'+esc(s[2])+'</span></td><td class="mut">'+esc(s[3])+'</td></tr>'}).join('')+'</table>')}
+
+/* ---------- shell ---------- */
+var TABS=[['Overview',overview],['Money',money],['Installs & ads',installs],['Users & retention',users],['Health',health],['Sources',sources]];
+var cur=0;try{cur=+localStorage.getItem('rtchq_tab')||0}catch(e){}
+function draw(){$('tabs').innerHTML=TABS.map(function(t,i){return '<button class="tab'+(i==cur?' on':'')+'" data-i="'+i+'">'+t[0]+'</button>'}).join('');$('o').innerHTML=TABS[cur][1]();window.scrollTo(0,0)}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;cur=+b.getAttribute('data-i');try{localStorage.setItem('rtchq_tab',cur)}catch(x){}draw()});
+$('upd').textContent='Updated '+D.updated+' · store data to '+lbl(END);
+draw();
+})();
+</script><script>(function(){var f=document.getElementById('gf'),pw=document.getElementById('pw'),er=document.getElementById('ge');function b(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})}async function go(p){var r=await fetch('data.enc.json?'+Date.now(),{cache:'no-store'});var e=await r.json();var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(e.salt),iterations:e.iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(e.iv)},key,b(e.ct));window.RTC_DATA=JSON.parse(new TextDecoder().decode(pt));document.getElementById('gate').style.display='none';document.getElementById('app').style.display='block';var sc=document.createElement('script');sc.text=document.getElementById('dash').textContent;document.body.appendChild(sc);try{localStorage.setItem('rtchq',p)}catch(x){}}f.addEventListener('submit',function(ev){ev.preventDefault();er.textContent='';go(pw.value).catch(function(){er.textContent='Wrong passphrase or data unavailable.';try{localStorage.removeItem('rtchq')}catch(x){}})});var sv=null;try{sv=localStorage.getItem('rtchq')}catch(x){}if(sv){go(sv).catch(function(){})}})();</script></body></html>
