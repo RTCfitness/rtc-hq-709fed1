@@ -194,6 +194,45 @@ function cpiHtml(){
   +'<p style="color:var(--m);font-size:12px;margin-top:10px">'+(base.length<3?'Only '+base.length+' video'+(base.length==1?'':'s')+' can be rated so far, so this is a first read, not a verdict. ':'')+(base.length>1&&spread<.25?'The rated videos are within 25% of each other, which is effectively a tie. ':'')+'It sharpens as the daily refresh adds the new posts (the 25 Oct TikTok and Reel have no stats yet) and once skip rate, link clicks and installs are tracked per video.</p></div>';
  return h}
 
+/* retention.js (27 Dec 2026, Marketing): Retention panel (Companions, Squads, Tomes, Conquest) + Google Ads panel.
+   Reads D.retention and D.googleAds. Both are optional: if missing, nothing is drawn. ES5 only. */
+function retentionHtml(){
+ var R=D.retention;if(!R)return '';
+ var au=R.appUsers||0;
+ function pc(n){return au?Math.round(n/au*100)+'%':'-'}
+ function bar(n,mx,col){var w=mx?Math.max(2,Math.round(n/mx*100)):0;return '<div style="background:#1c1e23;border-radius:6px;height:10px;width:100%"><div style="width:'+w+'%;height:10px;border-radius:6px;background:'+col+'"></div></div>'}
+ var h='<h2>Retention: Companions, Squads, Tomes, Conquest</h2>';
+ h+='<div class="verdict"><b>'+(R.goal||'')+'</b><span style="color:var(--m);font-size:12px">'+R.window+'. '+(R.testerNote||'')+'</span></div>';
+ h+='<div class="g" style="margin-top:10px">'+K('App users',au,'used the app, 28 days','var(--o)')+K('Came back',R.returning,'returning users, 28 days','var(--g)');
+ (R.groups||[]).forEach(function(g){h+=K(g.name,g.status=='live'?g.users:null,g.status=='live'?pc(g.users)+' of app users':'',g.color)});
+ h+='</div>';
+ /* week by week new users -> day 1 -> day 7 */
+ if(R.weeks&&R.weeks.length){h+='<div class="card" style="margin-top:10px"><h3>Do new people come back? (real users, testers removed)</h3><table><tr><th>Week</th><th>New real users</th><th>Back on day 1</th><th>Back on day 7</th><th>Note</th></tr>'+R.weeks.map(function(w){return '<tr><td>'+w.w+'</td><td>'+nv(w.n)+'</td><td>'+nv(w.d1)+'</td><td>'+nv(w.d7)+'</td><td class="nd">'+(w.note||'')+'</td></tr>'}).join('')+'</table><div class="up">'+(R.weeksNote||'')+'</div></div>'}
+ /* each feature group */
+ h+='<div class="two" style="margin-top:10px">';
+ (R.groups||[]).forEach(function(g){
+  h+='<div class="card"><h3><span style="color:'+g.color+'">●</span> '+g.name+' <span class="chip '+(g.status=='live'?'live':g.status=='soon'?'warn':'off')+'">'+(g.label||g.status)+'</span></h3>';
+  h+='<div class="nd" style="font-size:12px;margin-bottom:8px">'+(g.why||'')+'</div>';
+  if(g.events&&g.events.length){var mx=0;g.events.forEach(function(e){if(e[3]>mx)mx=e[3]});
+   h+='<table><tr><th>What people did</th><th>Users</th><th>Times</th><th style="width:30%"></th></tr>'+g.events.map(function(e){return '<tr><td>'+e[1]+' <span class="nd" style="font-size:11px">'+e[0]+'</span></td><td><b>'+e[3]+'</b></td><td>'+e[2]+'</td><td>'+bar(e[3],mx,g.color)+'</td></tr>'}).join('')+'</table>'}
+  else h+='<div class="k n" style="margin:4px 0"><b>Not tracked yet</b><span>'+(g.todo||'')+'</span></div>';
+  if(g.watch)h+='<div class="up"><b>Watch:</b> '+g.watch+'</div>';
+  h+='</div>'});
+ h+='</div>';
+ /* core habit + first run */
+ if(R.core){var mc=0;R.core.forEach(function(e){if(e[3]>mc)mc=e[3]});
+  h+='<div class="two" style="margin-top:10px"><div class="card"><h3>Core habit (the reason to come back)</h3><table><tr><th>Action</th><th>Users</th><th>Times</th><th style="width:30%"></th></tr>'+R.core.map(function(e){return '<tr><td>'+e[1]+' <span class="nd" style="font-size:11px">'+e[0]+'</span></td><td><b>'+e[3]+'</b></td><td>'+e[2]+'</td><td>'+bar(e[3],mc,'#B06BFF')+'</td></tr>'}).join('')+'</table></div>';
+  var ob=R.onboarding||[],m0=ob.length?ob[0][2]:0;
+  h+='<div class="card"><h3>First run: where people stop</h3><table><tr><th>Step</th><th>Users</th><th>Of first step</th><th style="width:30%"></th></tr>'+ob.map(function(s){return '<tr><td>'+s[1]+' <span class="nd" style="font-size:11px">'+s[0]+'</span></td><td><b>'+s[2]+'</b></td><td>'+(m0?Math.round(s[2]/m0*100)+'%':'-')+'</td><td>'+bar(s[2],m0,'#4F9DFF')+'</td></tr>'}).join('')+'</table></div></div>'}
+ if(R.questions&&R.questions.length)h+='<div class="card" style="margin-top:10px"><h3>Questions to answer each week</h3><ul style="margin:6px 0 0 18px;padding:0">'+R.questions.map(function(q){return '<li style="margin:4px 0">'+q+'</li>'}).join('')+'</ul></div>';
+ if(R.gaps&&R.gaps.length)h+='<div class="card" style="margin-top:10px"><h3>Tracking still missing (App &amp; build)</h3><ul style="margin:6px 0 0 18px;padding:0">'+R.gaps.map(function(q){return '<li style="margin:4px 0">'+q+'</li>'}).join('')+'</ul></div>';
+ return h}
+function gadsHtml(){
+ var G=D.googleAds;if(!G)return '';
+ var h='<h2>Google Ads</h2><div class="g">'+K('Account',G.account,G.created,'var(--b)')+K('Campaigns',G.campaigns,'running','var(--o)')+K('Spend','€'+e2(G.spend),'all time','var(--y)')+K('Conversions set up',(G.conversions||[]).length,'actions','var(--g)')+'</div>';
+ h+='<div class="card" style="margin-top:10px"><h3>What Google Ads counts as a result</h3><table><tr><th>Event</th><th>Means</th><th>Group</th><th>Android</th><th>iPhone</th></tr>'+(G.conversions||[]).map(function(c){return '<tr><td>'+c.ev+'</td><td>'+c.means+'</td><td>'+c.cat+'</td><td>'+(c.android?'<span class="chip live">On</span>':'<span class="chip off">No</span>')+'</td><td>'+(c.ios?'<span class="chip live">On</span>':'<span class="chip warn">To add</span>')+'</td></tr>'}).join('')+'</table><div class="up">'+(G.note||'')+'</div></div>';
+ return h}
+
 var CS={};try{CS=JSON.parse(localStorage.getItem('rtccol2')||'{}')}catch(e){}
 function saveCS(){try{localStorage.setItem('rtccol2',JSON.stringify(CS))}catch(e){}}
 function collapsify(){
@@ -202,7 +241,7 @@ function collapsify(){
   if(n.nodeType==1&&n.tagName=='H2'){
    var key='s:'+n.textContent.replace(/\s+/g,' ').trim().slice(0,40);
    cur=document.createElement('details');cur.className='sec';cur.setAttribute('data-k',key);
-   if(CS[key]===false||(CS[key]===undefined&&/^s:(Health|Summary|Trending now|Ad and video ideas)/.test(key))||key.indexOf('s:Health')==0)cur.setAttribute('open','');
+   if(CS[key]===false||(CS[key]===undefined&&/^s:(Health|Summary|Retention|Trending now|Ad and video ideas)/.test(key))||key.indexOf('s:Health')==0)cur.setAttribute('open','');
    var s=document.createElement('summary');s.appendChild(n);cur.appendChild(s);
    var b=document.createElement('div');b.className='secb';cur.appendChild(b);cur._b=b;
    (function(d,k){d.addEventListener('toggle',function(){CS[k]=!d.open;saveCS()})})(cur,key);
@@ -287,7 +326,7 @@ function render(){
   if(chk.length){var oth=plan.filter(function(p){return p.d==d&&p.kind!='check'});h+='<div style="grid-column:span 5"><span class="pill check">'+chk[0].what+'</span>'+oth.map(function(p){return '<span class="pill '+p.kind+'">'+p.net+': '+p.what+'</span>'}).join('')+'</div>';return}
   cols.forEach(function(c){h+='<div>'+plan.filter(function(p){return p.d==d&&colOf(p)==c}).map(function(p){return '<span class="pill '+p.kind+'" title="'+p.code+'">'+(p.kind=='paid'?p.net+': ':'')+p.what+'</span>'}).join('')+'</div>'})});
  h+='</div></div><p class="up">Green = organic post. Blue = paid ad. Orange = decision day. R1 to R5 is your ranking (R1 goes first). The paid slot on 29 Oct is filled by whichever hook wins the 3-day check above. Nothing is scheduled or posted until you say so.</p>';
- h=healthHtml()+brainHtml()+cpiHtml()+h+histHtml();document.getElementById('o').innerHTML=h;collapsify();
+ h=healthHtml()+brainHtml()+retentionHtml()+cpiHtml()+gadsHtml()+h+histHtml();document.getElementById('o').innerHTML=h;collapsify();
  document.getElementById('f').innerHTML=R.map(function(r,i){return '<button class="'+(i==cur?'on':'')+'" data-i="'+i+'">'+r[0]+'</button>'}).join('');
  document.getElementById('up').textContent='Data updated '+D.updated;
  var ageH=Math.round((Date.now()-new Date(D.updated.slice(0,16).replace(' ','T')+':00+02:00').getTime())/36e5);
