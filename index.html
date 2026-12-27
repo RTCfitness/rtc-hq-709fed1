@@ -14,7 +14,7 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--m);m
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;overflow-x:auto}.card h3{margin:0 0 12px;font-size:16px}
 .moves{display:grid;gap:10px}.move{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.mn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--o);color:#1a0d00;font-weight:800;display:flex;align-items:center;justify-content:center}.move p{margin:4px 0;color:var(--m);font-size:14px}.move .do,.do{color:var(--t)!important;font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--m);font-weight:600}
-.tl2 td:not(:first-child),.tl2 th:not(:first-child){text-align:right;white-space:nowrap}.tl2 td:first-child{min-width:190px}
+.tl2 td:not(:first-child),.tl2 th:not(:first-child){text-align:right;white-space:nowrap}.tl2 td:first-child{min-width:190px}.cmp td:not(:first-child),.cmp th:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
 .src{display:block;color:var(--m);font-size:11px}.mut{color:var(--m)}.sm{font-size:12px}.bad{color:var(--r)}.foot{color:var(--m);font-size:13px;margin:10px 0 0}.big{font-size:17px;font-weight:700}
 .hb{display:grid;grid-template-columns:minmax(120px,210px) 1fr 80px;gap:10px;align-items:center;margin:7px 0}.hbl{font-size:14px}.hbt{background:#1d1f25;border-radius:6px;height:14px;overflow:hidden}.hbt div{height:14px;border-radius:6px}.hbv{text-align:right;font-weight:700}
 .mrow{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.mm{font-weight:700;padding-top:6px}
@@ -55,7 +55,7 @@ function bars(rows,keys,cols,opt){opt=opt||{};var W0=1000,H=opt.h||220,pl=34,pb=
  rows.forEach(function(r,i){var x=pl+i*bw;if(opt.stack===false){var w=bw*.8/keys.length;keys.forEach(function(k,j){var v=r[k]||0,h=v/mx*(H-pb-pt);if(v)s+='<rect x="'+(x+bw*.1+j*w)+'" y="'+(H-pb-h)+'" width="'+(w-1)+'" height="'+h+'" rx="2" fill="'+cols[j]+'"><title>'+lbl(r.d)+': '+v+'</title></rect>'})}
   else{var y=H-pb;keys.forEach(function(k,j){var v=r[k]||0,h=v/mx*(H-pb-pt);y-=h;if(v)s+='<rect x="'+(x+bw*.15)+'" y="'+y+'" width="'+(bw*.7)+'" height="'+h+'" rx="2" fill="'+cols[j]+'"><title>week of '+lbl(r.d)+': '+v+'</title></rect>'})}
   if(i%Math.ceil(n/7)==0)s+='<text x="'+(x+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" class="ax">'+lbl(r.d)+'</text>'});
- if(opt.mark){var mi=-1;rows.forEach(function(r,i){if(mi<0&&r.d>=opt.mark.d)mi=i});if(mi>=0){var mx2=pl+mi*bw;s+='<line x1="'+mx2+'" x2="'+mx2+'" y1="'+pt+'" y2="'+(H-pb)+'" class="mk"/><text x="'+(mx2+4)+'" y="'+(pt+10)+'" class="mkt">'+esc(opt.mark.t)+'</text>'}}
+ if(opt.mark){var mi=-1;rows.forEach(function(r,i){if(mi<0&&r.d>=opt.mark.d)mi=i});if(mi>=0){var mx2=pl+mi*bw;s+='<line x1="'+mx2+'" x2="'+mx2+'" y1="'+pt+'" y2="'+(H-pb)+'" class="mk"/><text x="'+(mx2-6)+'" y="'+(pt+12)+'" text-anchor="end" class="mkt">'+esc(opt.mark.t)+'</text>'}}
  return s+'</svg>'}
 function leg(items){return '<div class="leg">'+items.map(function(i){return '<span><i style="background:'+i[1]+'"></i>'+esc(i[0])+'</span>'}).join('')+'</div>'}
 function hbar(label,v,mx,col,right){var w=mx?Math.max(v?3:0,Math.round(v/mx*100)):0;return '<div class="hb"><div class="hbl">'+esc(label)+'</div><div class="hbt"><div style="width:'+w+'%;background:'+col+'"></div></div><div class="hbv">'+(right!=null?right:n0(v))+'</div></div>'}
@@ -66,7 +66,7 @@ function card(title,body,cls){return '<section class="card '+(cls||'')+'"><h3>'+
 function overview(){
  var h='<div class="verdict '+(net<0?'bad':'good')+'"><b>'+(net<0?'Losing money so far':'Making money')+':</b> '+eur(inAll)+' in, '+eur(outAll)+' out since the first release. 0 paying Pro users. Android ad clicks are not turning into installs.</div>';
  h+='<div class="tiles">'+tile('Money since launch',eur(net),eur(inAll)+' in · '+eur(outAll)+' out',net<0?'bad':'good')
-  +tile('Installs since launch',n0(instA+instI),'<b style="color:'+AND+'">'+instA+' Android</b> (exact) · <b style="color:'+IOS+'">~'+instI+' iPhone</b> (estimate)','')
+  +tile('Installs since launch',n0(instA+instI),'<b style="color:'+AND+'">'+instA+' Android</b> · <b style="color:'+IOS+'">'+instI+' iPhone</b>','')
   +tile('Paying Pro users',n0(M.subs.paid),'MRR '+eur(M.subs.mrr)+' · '+M.proStart.realUsers+' got Pro free (promo/rewards)',M.subs.paid?'good':'bad')
   +tile('New users back next day',wk.d1||'–','week of '+(wk.w||'–')+' · aim: 1 in 4',/^0 /.test(wk.d1||'')?'bad':'')+'</div>';
  h+='<h2>Do these 3 things</h2><div class="moves">'+D.moves.map(function(m,i){return '<div class="move"><div class="mn">'+(i+1)+'</div><div><b>'+esc(m.t)+'</b><p>'+esc(m.why)+'</p><p class="do">→ '+esc(m.do)+'</p></div></div>'}).join('')+'</div>';
@@ -75,7 +75,8 @@ function overview(){
  function row(name,f,source){return '<tr><td>'+name+src(source)+'</td>'+cols.map(function(c){return '<td>'+f(c)+'</td>'}).join('')+'</tr>'}
  var t='<table class="tl2"><tr><th></th>'+cols.map(function(c){return '<th>'+c[0]+'</th>'}).join('')+'</tr>';
  t+=row('Installs: Android',function(c){return n0(sum(c[1],'a'))},'Google Play');
- t+=row('Installs: iPhone',function(c){return '~'+n0(sum(c[1],'i'))},'estimate until App Store Connect');
+ t+=row('Installs: iPhone',function(c){return n0(sum(c[1],'i'))},'App Store Connect');
+ t+=row('App Store page views',function(c){return n0(sum(c[1],'pv'))},'App Store Connect');
  t+=row('Google Play page visitors',function(c){return n0(sum(c[1],'v'))},'Google Play');
  t+=row('Tapped Install on Play',function(c){var v=sum(c[1],'v'),k=sum(c[1],'c');return n0(k)+(v?' <span class="mut">('+Math.round(k/v*100)+'%)</span>':'')},'Google Play');
  t+=row('Ad spend',function(c){return c[2]==7?'≈'+eur(M.meta.last7est)+'<span class="mut"> est.</span>':c[2]==28?eur(70.92)+'<span class="mut"> to 23 Dec</span>':eur(outAll)},'Meta + Google Ads');
@@ -86,8 +87,38 @@ function overview(){
  h+=card('Where we are: last week, last month, 6 months, since launch',t+'<p class="foot">The app is 10 weeks old, so “6 months” and “since launch” are the same for now. Store data runs to '+lbl(END)+'.</p>');
  /* funnel */
  var v28=sum(W.w28,'v'),i28=sum(W.w28,'a')+sum(W.w28,'i');
- var F=[['Meta ad link clicks (Dec)',M.meta.linkClicks,ORA],['Link page visits',D.linkPage.android.visits+D.linkPage.iphone.visits,ORA],['Google Play page visitors',v28,AND],['Installs (both phones)',i28,'#9aa1ab'],['Paying Pro',M.subs.paid,RED]];
- h+=card('The path to money, last 28 days',F.map(function(f){return hbar(f[0],f[1],F[0][1],f[2])}).join('')+'<p class="foot">The leak is between the Play page and Install, and Pro has never been paid for. iPhone visitors go to the App Store, which isn’t shown here until App Store Connect is connected.</p>');
+ var pv28=sum(W.w28,'pv');var F=[['Meta ad link clicks (Dec)',M.meta.linkClicks,ORA],['Link page visits',D.linkPage.android.visits+D.linkPage.iphone.visits,ORA],['Store page visitors (Play + App Store)',v28+pv28,'#9aa1ab'],['Installs (both phones)',i28,'#9aa1ab'],['Paying Pro',M.subs.paid,RED]];
+ h+=card('The path to money, last 28 days',F.map(function(f){return hbar(f[0],f[1],F[0][1],f[2])}).join('')+'<p class="foot">The big leak is Android: Play page visitors don’t install. iPhone converts. Pro has never been paid for.</p>');
+ h+=compare();
+ return h}
+
+/* ---------- ANDROID vs IPHONE ---------- */
+var ADS_FROM='2026-12-10';
+function plat(p){var P=D.platform[p],a=p=='android',ik=a?'a':'i',vk=a?'v':'pv',r=daily.filter(function(x){return x.d>=ADS_FROM}),before=daily.filter(function(x){return x.d<ADS_FROM});
+ var spend=M.meta.spend*P.adShare,instAds=sum(r,ik),visAds=sum(r,vk);
+ return {P:P,a:a,ik:ik,vk:vk,col:a?AND:IOS,name:a?'Android':'iPhone',inst:sum(W.all,ik),i28:sum(W.w28,ik),i7:sum(W.w7,ik),spend:spend,instAds:instAds,visAds:visAds,convAds:visAds?instAds/visAds:0,cpi:instAds?spend/instAds:null,act:sum(daily.filter(function(x){return x.act!=null&&x.d>=addD(END,-27)}),a?'act_a':'act_i')}}
+function cmpRow(label,fa,fi){return '<tr><td>'+label+'</td><td style="color:'+AND+'">'+fa+'</td><td style="color:'+IOS+'">'+fi+'</td></tr>'}
+function compare(){var A=plat('android'),I=plat('ios');
+ var t='<table class="cmp"><tr><th></th><th style="color:'+AND+'">Android</th><th style="color:'+IOS+'">iPhone</th></tr>';
+ t+=cmpRow('Installs since launch',n0(A.inst),n0(I.inst));
+ t+=cmpRow('Installs, last 28 days',n0(A.i28),n0(I.i28));
+ t+=cmpRow('Installs, last 7 days',n0(A.i7),n0(I.i7));
+ t+=cmpRow('Store page visitors since ads (10 Dec)',n0(A.visAds),n0(I.visAds));
+ t+=cmpRow('Store page → install since ads',Math.round(A.convAds*100)+'%',Math.round(I.convAds*100)+'%');
+ t+=cmpRow('Ad spend (est. by click share)','≈'+eur(A.spend),'≈'+eur(I.spend));
+ t+=cmpRow('Installs since ads began',n0(A.instAds),n0(I.instAds));
+ t+=cmpRow('Cost per install (ad period)',A.cpi?eur(A.cpi):'<span class="bad">no installs</span>',I.cpi?'≈'+eur(I.cpi):'–');
+ t+=cmpRow('In-app ad income, last 7 days',eur(A.P.admob7),eur(I.P.admob7));
+ t+=cmpRow('Active user-days, last 28 days',n0(A.act)+' <span class="mut">partial</span>',n0(I.act)+' <span class="mut">partial</span>');
+ t+='</table>';
+ return card('Android vs iPhone',t+'<p class="foot">Spend split is estimated from link-page visits (about 3 in 4 ad clicks were Android). Installs: Google Play and App Store Connect. Apple data runs to 25 Dec, Google to 26 Dec.</p>')}
+function platform(p){var X=plat(p),h='';
+ h+='<div class="tiles">'+tile(X.name+' installs since launch',n0(X.inst),X.P.store+', exact','')+tile('Last 28 days',n0(X.i28),'last 7 days: '+n0(X.i7),'')+tile('Store page → install since ads',Math.round(X.convAds*100)+'%',X.visAds+' visitors · '+X.instAds+' installs',X.convAds<0.02?'bad':'good')+tile('Cost per install (ad period)',X.cpi?'≈'+eur(X.cpi):'none',X.cpi?'≈'+eur(X.spend)+' spend (est.)':'≈'+eur(X.spend)+' spent, 0 installs',X.cpi?'good':'bad')+'</div>';
+ var wk2=weekly([X.ik,X.vk]);
+ h+=card('Store page visitors vs installs per week',leg([['Store page visitors',ORA],['Installs',X.col]])+bars(wk2,[X.vk,X.ik],[ORA,X.col],{stack:false,mark:{d:'2026-12-07',t:'Meta ads start'}})+'<p class="foot">'+esc(X.P.storeNote)+'</p>');
+ var act=daily.filter(function(r){return r.act!=null}),ws=[],cur=null,k=X.a?'act_a':'act_i';act.forEach(function(r){var d=new Date(r.d+'T12:00:00Z'),dw=(d.getUTCDay()+6)%7,st=addD(r.d,-dw);if(!cur||cur.d!==st){cur={d:st};cur[k]=0;ws.push(cur)}cur[k]+=r[k]||0});
+ h+=card('Active user-days per week (Google Analytics, partial)',bars(ws,[k],[X.col]));
+ h+=card('More','<table><tr><th>Link page visits (28 days)</th><td>'+n0(X.P.linkVisits)+'</td></tr><tr><th>In-app ads, last 7 days</th><td>'+eur(X.P.admob7)+' from '+X.P.admobImpr7+' impressions</td></tr><tr><th>Crashes (28 days)</th><td>'+(X.P.crashes==null?'Apple only reports crashes from users who opt in: not enough data yet':X.P.crashes+' (voice-logging permission check)')+'</td></tr></table>');
  return h}
 
 /* ---------- MONEY ---------- */
@@ -103,8 +134,8 @@ function money(){
 /* ---------- INSTALLS & ADS ---------- */
 function installs(){
  var wkrows=weekly(['a','i','v','c']);
- var h='<div class="tiles">'+tile('Android installs since launch',n0(instA),'Google Play, exact','')+tile('iPhone installs since 3 Dec','~'+n0(instI),'RevenueCat stand-in (includes tests)','')+tile('Play page → Install, before ads',pct(0,'2026-12-09'),'visitors who tapped Install','')+tile('Play page → Install, since ads',pct('2026-12-10'),'0 of ~330 visitors','bad')+'</div>';
- h+=card('Installs per week',leg([['Android (Google Play)',AND],['iPhone (estimate)',IOS]])+bars(wkrows,['a','i'],[AND,IOS],{mark:{d:'2026-12-07',t:'Meta ads start'}}));
+ var h='<div class="tiles">'+tile('Android installs since launch',n0(instA),'Google Play, exact','')+tile('iPhone installs since launch',n0(instI),'App Store Connect, exact','')+tile('Play page → Install, before ads',pct(0,'2026-12-09'),'visitors who tapped Install','')+tile('Play page → Install, since ads',pct('2026-12-10'),'0 of '+n0(sum(daily.filter(function(x){return x.d>='2026-12-10'}),'v'))+' visitors','bad')+'</div>';
+ h+=card('Installs per week',leg([['Android (Google Play)',AND],['iPhone (App Store)',IOS]])+bars(wkrows,['a','i'],[AND,IOS],{mark:{d:'2026-12-07',t:'Meta ads start'}}));
  h+=card('Google Play: visitors vs install taps per week',leg([['Visitors',ORA],['Tapped Install',AND]])+bars(wkrows,['v','c'],[ORA,AND],{stack:false,mark:{d:'2026-12-07',t:'Meta ads start'}})+'<p class="foot">Ad traffic tripled visitors but install taps went to zero: the people clicking the ad on Android were not people wanting the app.</p>');
  var mt=M.meta;
  h+=card('Meta ads (to '+mt.asOf+')','<table><tr><th>Spend</th><td>'+eur(mt.spend)+'</td></tr><tr><th>Impressions</th><td>'+n0(mt.impr)+'</td></tr><tr><th>Link clicks</th><td>'+n0(mt.linkClicks)+' · '+eur(mt.spend/mt.linkClicks)+' each</td></tr><tr><th>Landing page views</th><td>'+n0(mt.landing)+'</td></tr><tr><th>Clicks on Android</th><td>about '+Math.round(mt.androidShareOfClicks*100)+'% (from link page visits: '+D.linkPage.android.visits+' Android vs '+D.linkPage.iphone.visits+' iPhone)</td></tr><tr><th>Status</th><td>'+esc(mt.running)+'</td></tr></table>');
@@ -131,7 +162,7 @@ function health(){
  var Hh=D.health;
  var h='<div class="tiles">'+tile('Android crashes (28 days)',n0(Hh.crashes.events),Hh.crashes.users+' people affected',Hh.crashes.events?'warn':'good')+tile('Store ratings','–',esc(Hh.rating),'')+tile('Ad fill rate',Hh.admobMatch+'%','AdMob match rate, last 7 days','good')+tile('Paying users','0','the app is not yet a business','bad')+'</div>';
  h+=card('Crashes',"<p>"+esc(Hh.crashes.issues)+"</p><p class='do'>→ App & build: guard the voice-logging permission check (null permission state).</p>");
- h+=card('Data health','<ul><li><b>Google Analytics undercounts.</b> It misses people in Europe and the UK who haven’t answered the consent form, so use it for behaviour, not for counting installs.</li><li><b>RevenueCat “customers” are not installs.</b> Its Android count is mostly your own test installs (France) and Google’s test robots (US) on release days.</li><li><b>iPhone installs are an estimate</b> until App Store Connect is connected.</li><li><b>Testers aren’t filtered</b> from feature numbers yet (needs the tester property registered in Google Analytics).</li></ul>');
+ h+=card('Data health','<ul><li><b>Google Analytics undercounts.</b> It misses people in Europe and the UK who haven’t answered the consent form, so use it for behaviour, not for counting installs.</li><li><b>RevenueCat “customers” are not installs.</b> Its Android count is mostly your own test installs (France) and Google’s test robots (US) on release days.</li><li><b>Testers aren’t filtered</b> from feature numbers yet (needs the tester property registered in Google Analytics).</li></ul>');
  return h}
 
 /* ---------- SOURCES ---------- */
@@ -139,7 +170,7 @@ function sources(){
  return card('Where every number comes from','<table><tr><th>Number</th><th>Source</th><th>Trust</th><th>Note</th></tr>'+D.sources.map(function(s){return '<tr><td>'+esc(s[0])+'</td><td>'+esc(s[1])+'</td><td><span class="pill '+(s[2]=='exact'?'ok':s[2]=='estimate'?'est':'part')+'">'+esc(s[2])+'</span></td><td class="mut">'+esc(s[3])+'</td></tr>'}).join('')+'</table>')}
 
 /* ---------- shell ---------- */
-var TABS=[['Overview',overview],['Money',money],['Installs & ads',installs],['Users & retention',users],['Health',health],['Sources',sources]];
+var TABS=[['Overview',overview],['Android',function(){return platform('android')}],['iPhone',function(){return platform('ios')}],['Money',money],['Installs & ads',installs],['Users & retention',users],['Health',health],['Sources',sources]];
 var cur=0;try{cur=+localStorage.getItem('rtchq_tab')||0}catch(e){}
 function draw(){$('tabs').innerHTML=TABS.map(function(t,i){return '<button class="tab'+(i==cur?' on':'')+'" data-i="'+i+'">'+t[0]+'</button>'}).join('');$('o').innerHTML=TABS[cur][1]();window.scrollTo(0,0)}
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;cur=+b.getAttribute('data-i');try{localStorage.setItem('rtchq_tab',cur)}catch(x){}draw()});
